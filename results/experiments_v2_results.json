@@ -1,0 +1,689 @@
+{
+  "config": {
+    "chunking": "2-level (Điều→Khoản)",
+    "thresholds": {
+      "dieu": 800,
+      "min": 30
+    },
+    "total_chunks": 2091,
+    "legal_chunks": 2093,
+    "level_distribution": {
+      "level_1": 554,
+      "level_2": 1539
+    },
+    "models": [
+      "Dense RAG",
+      "Hybrid (RRF)",
+      "Dense + Self-Reflection"
+    ],
+    "top_k": 15,
+    "max_questions": 19
+  },
+  "aggregates": {
+    "Dense RAG": {
+      "num_questions": 19,
+      "token_f1_mean": 0.4761,
+      "rouge_1_mean": 0.4686,
+      "context_precision_mean": 0.2578,
+      "context_recall_mean": 0.3553,
+      "citation_precision_macro": 0.4713,
+      "citation_recall_macro": 0.864,
+      "citation_f1_macro": 0.5501
+    },
+    "Hybrid (RRF)": {
+      "num_questions": 19,
+      "token_f1_mean": 0.4829,
+      "rouge_1_mean": 0.4763,
+      "context_precision_mean": 0.4263,
+      "context_recall_mean": 0.4877,
+      "citation_precision_macro": 0.4441,
+      "citation_recall_macro": 0.7325,
+      "citation_f1_macro": 0.5148
+    },
+    "Dense + Self-Reflection": {
+      "num_questions": 19,
+      "token_f1_mean": 0.4779,
+      "rouge_1_mean": 0.4727,
+      "context_precision_mean": 0.2564,
+      "context_recall_mean": 0.2939,
+      "citation_precision_macro": 0.4467,
+      "citation_recall_macro": 0.7588,
+      "citation_f1_macro": 0.5225
+    }
+  },
+  "detailed_results": {
+    "Dense RAG": [
+      {
+        "question": "Một người lao động ký hợp đồng xác định thời hạn 30 tháng với công ty X. Hết hạn 2 tháng (thời hạn thử việc luật định dành cho người lao động này), người lao động vẫn tiếp tục làm việc mà không ký hợp đồng mới. Trong thời gian này, công ty cho người lao động thử việc lại 60 ngày vì “cần đánh giá năng lực mới”. Sau đó công ty chấm dứt vì cho rằng không đạt. Công ty làm như vậy là đúng hay sai?",
+        "predicted_answer": "Công ty làm như vậy là sai.\n\nGiải thích chi tiết: Theo quy định tại Điều 20 Bộ luật Lao động 2019, khi hợp đồng lao động xác định thời hạn hết hạn mà người lao động vẫn tiếp tục làm việc mà không ký hợp đồng mới, thì hợp đồng lao động đó sẽ trở thành hợp đồng lao động không xác định thời hạn sau 30 ngày kể từ ngày hợp đồng hết hạn. Trong trường hợp này, người lao động đã làm việc thêm 2 tháng sau khi hợp đồng hết hạn, do đó, hợp đồng của họ đã trở thành hợp đồng không xác định thời hạn.\n\nNgoài ra, theo Điều 24 Bộ luật Lao động 2019, thời gian thử việc không được áp dụng cho hợp đồng lao động đã ký kết có thời hạn từ 1 tháng trở lên. Do đó, việc công ty yêu cầu thử việc lại 60 ngày đối với người lao động đã có hợp đồng lao động không xác định thời hạn là không hợp pháp. Nếu công ty chấm dứt hợp đồng lao động trong trường hợp này, họ phải tuân thủ quy định về quyền đơn phương chấm dứt hợp đồng lao động, bao gồm việc phải có lý do chính đáng và thực hiện đúng quy trình thông báo.\n\nCăn cứ pháp lý:\n- Điều 20. Loại hợp đồng lao động (Bộ luật Lao động 2019)\n- Điều 24. Thử việc (Bộ luật Lao động 2019)",
+        "token_f1": 0.6456,
+        "rouge_1": 0.6344,
+        "context_precision": 0.6111,
+        "context_recall": 0.8,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty Y thuê lại lao động từ doanh nghiệp X cho thuê lao động (có giấy phép). Người lao động làm việc được 20 tháng thì bị tai nạn lao động phải nghỉ điều trị 6 tháng (hưởng chế độ tai nạn lao động). Khi người lao động hồi phục, người lao động quyết định nghỉ việc (đúng luật), hỏi công ty Y hay doanh nghiệp X là bên có trách nhiệm trợ cấp thôi việc?",
+        "predicted_answer": "Công ty Y là bên có trách nhiệm trợ cấp thôi việc cho người lao động.\n\nGiải thích chi tiết: Theo quy định tại Điều 46 của Bộ luật Lao động 2019, người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên từ đủ 12 tháng trở lên khi hợp đồng lao động chấm dứt. Trong trường hợp này, mặc dù người lao động đã nghỉ điều trị do tai nạn lao động, nhưng thời gian làm việc của họ vẫn được tính vào thời gian làm việc thực tế cho người sử dụng lao động (Công ty Y). Do đó, khi người lao động quyết định nghỉ việc, Công ty Y sẽ phải thực hiện nghĩa vụ chi trả trợ cấp thôi việc.\n\nCăn cứ pháp lý:\n- Điều 46. Trợ cấp thôi việc, Bộ luật Lao động 2019.",
+        "token_f1": 0.5404,
+        "rouge_1": 0.5463,
+        "context_precision": 0.4231,
+        "context_recall": 0.0,
+        "citation_precision": 0.75,
+        "citation_recall": 0.6667,
+        "citation_f1": 0.7059
+      },
+      {
+        "question": "Người lao động làm việc theo hợp đồng không xác định thời hạn, đã đóng bảo hiểm thất nghiệp từ đủ 12 tháng trở lên trong thời gian 24 tháng trước khi chấm dứt hợp đồng lao động. Công ty nợ lương 06 tháng không có lý do chính đáng, dẫn đến người lao động đơn phương chấm dứt hợp đồng vì lý do này. Sau khi chấm dứt, người lao động tìm được việc mới và giao kết hợp đồng load động sau 10 ngày kể từ ngày nộp đủ hồ sơ hưởng trợ cấp thất nghiệp. Người lao động có được hưởng trợ cấp thất nghiệp không?",
+        "predicted_answer": "Người lao động không được hưởng trợ cấp thất nghiệp trong trường hợp này.\n\nGiải thích chi tiết: Theo quy định tại Điều 38 Luật Việc làm, người lao động được hưởng trợ cấp thất nghiệp khi chấm dứt hợp đồng lao động theo quy định của pháp luật mà không thuộc một trong các trường hợp người lao động đơn phương chấm dứt hợp đồng lao động trái pháp luật. Trong trường hợp này, người lao động đã đơn phương chấm dứt hợp đồng do công ty nợ lương 06 tháng mà không có lý do chính đáng, điều này có thể được coi là lý do chính đáng để đơn phương chấm dứt hợp đồng. Tuy nhiên, theo quy định tại Điều 36 Bộ luật Lao động, nếu người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên thì không được hưởng trợ cấp thôi việc. \n\nMặc dù người lao động đã nộp hồ sơ hưởng trợ cấp thất nghiệp trong thời hạn quy định, nhưng việc đơn phương chấm dứt hợp đồng lao động do nợ lương không được coi là lý do hợp lệ để hưởng trợ cấp thất nghiệp trong trường hợp này.\n\nCăn cứ pháp lý:\n- Điều 38 Luật Việc làm: Điều kiện hưởng trợ cấp thất nghiệp.\n- Điều 36 Bộ luật Lao động: Quyền đơn phương chấm dứt hợp đồng lao động của người sử dụng lao động.",
+        "token_f1": 0.4828,
+        "rouge_1": 0.4901,
+        "context_precision": 0.5,
+        "context_recall": 0.0,
+        "citation_precision": 0.2,
+        "citation_recall": 1.0,
+        "citation_f1": 0.3333
+      },
+      {
+        "question": "Công ty Z ký hợp đồng thử việc 60 ngày với nhân viên marketing (công việc không thuộc danh mục đặc thù). Sau 40 ngày, công ty chấm dứt thử việc vì “không phù hợp văn hóa doanh nghiệp” và không trả lương cho 40 ngày đã làm. Hành vi này có đúng không? Người lao động có quyền gì trong trường hợp này?",
+        "predicted_answer": "Hành vi của công ty Z là không đúng. Theo quy định, khi chấm dứt hợp đồng thử việc, công ty phải thông báo kết quả thử việc cho người lao động và phải trả lương cho thời gian làm việc mà người lao động đã thực hiện.\n\nGiải thích chi tiết:\n1. Theo Điều 27 Bộ luật Lao động 2019, khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động. Nếu thử việc không đạt yêu cầu, công ty có quyền chấm dứt hợp đồng thử việc, nhưng vẫn phải trả lương cho thời gian làm việc thực tế của người lao động.\n2. Việc chấm dứt thử việc vì lý do \"không phù hợp văn hóa doanh nghiệp\" cần phải được chứng minh cụ thể và không thể là lý do để từ chối trả lương cho thời gian làm việc.\n\nCăn cứ pháp lý:\n- Điều 27. Kết thúc thời gian thử việc, Bộ luật Lao động 2019.",
+        "token_f1": 0.4331,
+        "rouge_1": 0.4378,
+        "context_precision": 0.4405,
+        "context_recall": 0.6667,
+        "citation_precision": 0.3333,
+        "citation_recall": 0.25,
+        "citation_f1": 0.2857
+      },
+      {
+        "question": "Trong hợp đồng lao động, hai bên thỏa thuận: “30% tiền lương sẽ trả bằng hiện vật (gạo, thực phẩm) vì công ty đang khó khăn tài chính, người lao động đồng ý”. Thỏa thuận này có hiệu lực pháp lý không?",
+        "predicted_answer": "Thỏa thuận này không có hiệu lực pháp lý.\n\nGiải thích chi tiết: Theo quy định tại Điều 90 của Bộ luật Lao động 2019, tiền lương của người lao động phải được trả bằng tiền, trừ một số trường hợp đặc biệt được quy định khác. Việc trả lương bằng hiện vật (như gạo, thực phẩm) không được phép trừ khi có quy định cụ thể trong pháp luật cho phép. Do đó, thỏa thuận trả 30% tiền lương bằng hiện vật không phù hợp với quy định của pháp luật và không có hiệu lực.\n\nCăn cứ pháp lý: \n- Bộ luật Lao động 2019, Điều 90.",
+        "token_f1": 0.4851,
+        "rouge_1": 0.4805,
+        "context_precision": 0.0,
+        "context_recall": 0.3333,
+        "citation_precision": 0.2,
+        "citation_recall": 1.0,
+        "citation_f1": 0.3333
+      },
+      {
+        "question": "Người lao động làm việc 10 tháng thì bị sa thải vì vi phạm kỷ luật nghiêm trọng (đánh bạc trong giờ làm). Công ty từ chối trả tiền phép năm chưa nghỉ và trợ cấp thôi việc. Quyết định của công ty có đúng không?",
+        "predicted_answer": "Quyết định của công ty không hoàn toàn đúng.\n\nGiải thích chi tiết:\n1. Theo quy định tại Điều 125 của Bộ luật Lao động 2019, người lao động có hành vi vi phạm kỷ luật nghiêm trọng như đánh bạc trong giờ làm việc có thể bị sa thải. Tuy nhiên, việc sa thải phải tuân thủ đúng quy trình và quy định của pháp luật.\n2. Về việc thanh toán tiền phép năm chưa nghỉ, theo Điều 113 của Bộ luật Lao động 2019, người lao động có quyền được thanh toán tiền phép năm chưa nghỉ khi chấm dứt hợp đồng lao động.\n3. Về trợ cấp thôi việc, theo Điều 46 của Bộ luật Lao động 2019, người lao động có quyền nhận trợ cấp thôi việc nếu hợp đồng lao động chấm dứt do lý do không phải do lỗi của người lao động. Trong trường hợp sa thải vì vi phạm kỷ luật nghiêm trọng, người lao động sẽ không được nhận trợ cấp thôi việc.\n\nCăn cứ pháp lý:\n- Bộ luật Lao động 2019, Điều 125 (hình thức xử lý kỷ luật sa thải).\n- Bộ luật Lao động 2019, Điều 113 (quyền thanh toán tiền phép năm chưa nghỉ).\n- Bộ luật Lao động 2019, Điều 46 (quyền nhận trợ cấp thôi việc).",
+        "token_f1": 0.4381,
+        "rouge_1": 0.4427,
+        "context_precision": 0.25,
+        "context_recall": 0.0,
+        "citation_precision": 0.3,
+        "citation_recall": 1.0,
+        "citation_f1": 0.4615
+      },
+      {
+        "question": "Một người lao động ký đồng thời 2 hợp đồng lao động: 1 hợp đồng với công ty mẹ (18 tháng) và 1 hợp đồng với công ty con (12 tháng) cho cùng một công việc. Khi cả hai hợp đồng cùng hết hạn, công ty tính trợ cấp thôi việc chỉ trên hợp đồng có thời hạn dài hơn. Cách tính này có đúng không?",
+        "predicted_answer": "Cách tính trợ cấp thôi việc như vậy là không đúng.\n\nGiải thích chi tiết: Theo quy định tại Điều 46 của Bộ luật Lao động 2019, người lao động có quyền được tính trợ cấp thôi việc dựa trên tổng thời gian làm việc thực tế cho người sử dụng lao động. Điều này có nghĩa là thời gian làm việc theo cả hai hợp đồng lao động (hợp đồng với công ty mẹ và hợp đồng với công ty con) đều phải được tính vào thời gian làm việc thực tế để xác định trợ cấp thôi việc. Việc chỉ tính trợ cấp thôi việc dựa trên hợp đồng có thời hạn dài hơn là không phù hợp với quy định pháp luật.\n\nCăn cứ pháp lý:\n- Điều 46. Trợ cấp thôi việc, Bộ luật Lao động 2019.",
+        "token_f1": 0.4395,
+        "rouge_1": 0.4157,
+        "context_precision": 0.2024,
+        "context_recall": 0.6667,
+        "citation_precision": 0.25,
+        "citation_recall": 1.0,
+        "citation_f1": 0.4
+      },
+      {
+        "question": "Người lao động đang mang thai 6 tháng, hợp đồng xác định thời hạn còn 3 tháng nữa hết hạn. Tuy nhiên, do nhận thấy năng suất lao động của người lao động nữ không còn được như trước, công ty và thông báo chấm dứt hợp đồng lao động, hứa sẽ trả đầy đủ lương cho 03 tháng còn lại của hợp đồng. Công ty làm như vậy có đúng ko?",
+        "predicted_answer": "Công ty không được chấm dứt hợp đồng lao động với người lao động nữ đang mang thai. \n\nGiải thích chi tiết: Theo quy định tại Điều 137 của Bộ luật Lao động 2019, người sử dụng lao động không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do mang thai. Do đó, việc công ty chấm dứt hợp đồng lao động với người lao động nữ đang mang thai là vi phạm pháp luật, bất kể lý do năng suất lao động.\n\nCăn cứ pháp lý: \n- Điều 137. Bảo vệ thai sản, Bộ luật Lao động 2019.",
+        "token_f1": 0.6091,
+        "rouge_1": 0.63,
+        "context_precision": 0.2833,
+        "context_recall": 0.6,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty sử dụng 25 lao động là người khuyết tật. Công ty có được giảm mức đóng BHTN cho những lao động này không?",
+        "predicted_answer": "Công ty không được giảm mức đóng BHTN cho những lao động là người khuyết tật.\n\nGiải thích chi tiết: Theo quy định tại Điều 218 của Bộ luật Lao động 2019, người sử dụng lao động sử dụng dưới 10 lao động có thể được miễn, giảm một số thủ tục, nhưng không có quy định nào cho phép giảm mức đóng bảo hiểm thất nghiệp (BHTN) cho lao động là người khuyết tật. Do công ty đang sử dụng 25 lao động, nên không thuộc trường hợp được miễn, giảm thủ tục theo quy định.\n\nCăn cứ pháp lý: \n- Điều 218. Miễn, giảm thủ tục đối với trường hợp sử dụng dưới 10 lao động (Bộ luật Lao động 2019).",
+        "token_f1": 0.434,
+        "rouge_1": 0.4353,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Tôi là người Công giáo và trong hợp đồng lao động ký với công ty, tôi còn được nghỉ phép hưởng nguyên lương vào ngày 25/12 hàng năm. Cho tôi hỏi việc công ty cho tôi nghỉ phép như vậy là bắt buộc hay chỉ là một chế độ đặc biệt?",
+        "predicted_answer": "Việc công ty cho bạn nghỉ phép hưởng nguyên lương vào ngày 25/12 hàng năm không phải là quy định bắt buộc theo pháp luật lao động Việt Nam, mà là một chế độ đặc biệt mà công ty đã thỏa thuận trong hợp đồng lao động với bạn.\n\nGiải thích chi tiết: Theo Bộ luật Lao động 2019, các ngày nghỉ lễ, tết được quy định cụ thể tại Điều 112, nhưng không có quy định nào bắt buộc người sử dụng lao động phải cho nghỉ vào ngày 25/12. Nếu công ty bạn quy định trong hợp đồng lao động rằng bạn được nghỉ vào ngày này và hưởng nguyên lương, thì đó là một thỏa thuận riêng giữa bạn và công ty.\n\nCăn cứ pháp lý: \n- Điều 112. Nghỉ lễ, tết (Bộ luật Lao động 2019).",
+        "token_f1": 0.5514,
+        "rouge_1": 0.5244,
+        "context_precision": 0.0,
+        "context_recall": 0.5,
+        "citation_precision": 0.6667,
+        "citation_recall": 1.0,
+        "citation_f1": 0.8
+      },
+      {
+        "question": "Công ty chậm đóng BHXH bắt buộc 7 tháng cho người lao động. Vào thời điểm đóng cho 7 tháng đó, Công ty cho rằng chỉ đồng ý đóng số tiền gốc. Công ty có đúng không?",
+        "predicted_answer": "Công ty không đúng khi chỉ đồng ý đóng số tiền gốc cho 7 tháng chậm đóng bảo hiểm xã hội bắt buộc.\n\nGiải thích chi tiết: Theo quy định tại Điều 40 của Luật Bảo hiểm xã hội 2024, khi công ty chậm đóng bảo hiểm xã hội bắt buộc, ngoài việc phải đóng đủ số tiền gốc, công ty còn phải nộp thêm khoản tiền lãi chậm đóng. Cụ thể, mức lãi suất được quy định là 0,03%/ngày tính trên số tiền bảo hiểm xã hội, bảo hiểm thất nghiệp chậm đóng và số ngày chậm đóng.\n\nCăn cứ pháp lý:\n- Điều 40. Biện pháp xử lý hành vi chậm đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp (Luật Bảo hiểm xã hội 2024).",
+        "token_f1": 0.603,
+        "rouge_1": 0.6082,
+        "context_precision": 0.15,
+        "context_recall": 0.5,
+        "citation_precision": 0.75,
+        "citation_recall": 1.0,
+        "citation_f1": 0.8571
+      },
+      {
+        "question": "Người lao động bị sa thải vì tiết lộ bí mật kinh doanh. Đồng thời công ty đang nợ lương làm thêm giờ 3 tháng. Người lao động khiếu nại đòi lương làm thêm và trợ cấp thôi việc. Công ty cho rằng sa thải nên “không phải trả gì”. Công ty có đúng không?",
+        "predicted_answer": "Công ty không đúng trong trường hợp này.\n\nGiải thích chi tiết:\n1. Theo quy định tại Điều 125 của Bộ luật Lao động 2019, việc sa thải người lao động chỉ được thực hiện khi có hành vi vi phạm nghiêm trọng như tiết lộ bí mật kinh doanh. Tuy nhiên, việc sa thải không đồng nghĩa với việc công ty không phải trả các khoản tiền mà người lao động được hưởng, bao gồm lương làm thêm giờ và trợ cấp thôi việc.\n   \n2. Theo Điều 4 của Nghị định 12 năm 2022, công ty có trách nhiệm phải trả đủ tiền lương cho người lao động, bao gồm cả khoản tiền lãi của số tiền lương chậm trả, trả thiếu. Điều này có nghĩa là công ty phải trả lương làm thêm giờ mà họ đang nợ trong 3 tháng.\n\n3. Về trợ cấp thôi việc, theo Điều 8 của Nghị định 145 năm 2020, người lao động có quyền được nhận trợ cấp thôi việc khi chấm dứt hợp đồng lao động, trừ trường hợp bị sa thải do vi phạm quy định nghiêm trọng. Tuy nhiên, nếu việc sa thải không được thực hiện đúng quy trình hoặc không có căn cứ rõ ràng, người lao động vẫn có quyền yêu cầu trợ cấp thôi việc.\n\nCăn cứ pháp lý:\n- Điều 125 Bộ luật Lao động 2019.\n- Điều 4 Nghị định 12 năm 2022.\n- Điều 8 Nghị định 145 năm 2020.",
+        "token_f1": 0.496,
+        "rouge_1": 0.505,
+        "context_precision": 0.531,
+        "context_recall": 0.6,
+        "citation_precision": 0.1111,
+        "citation_recall": 1.0,
+        "citation_f1": 0.2
+      },
+      {
+        "question": "Người lao động ký hợp đồng xác định thời hạn 12 tháng. Sau 3 tháng làm việc, hai bên thỏa thuận kéo dài thời gian thử việc thêm 1 tháng nữa vì “cần đánh giá thêm”. Thỏa thuận này có hợp pháp không?",
+        "predicted_answer": "Thỏa thuận kéo dài thời gian thử việc thêm 1 tháng nữa là không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 24 của Bộ luật Lao động 2019, thời gian thử việc không được vượt quá 60 ngày đối với công việc có yêu cầu trình độ chuyên môn kỹ thuật từ cao đẳng trở lên và không quá 30 ngày đối với công việc khác. Thời gian thử việc phải được ghi rõ trong hợp đồng lao động hoặc thỏa thuận riêng. Nếu hợp đồng lao động đã ký là hợp đồng xác định thời hạn 12 tháng, thì thời gian thử việc không thể kéo dài thêm sau khi đã hết thời gian thử việc ban đầu đã thỏa thuận.\n\nCăn cứ pháp lý:\n- Điều 24. Thử việc, Bộ luật Lao động 2019.",
+        "token_f1": 0.3918,
+        "rouge_1": 0.3467,
+        "context_precision": 0.25,
+        "context_recall": 0.3333,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty quy định trong nội quy: “Người lao động đi trễ 3 lần trong tháng sẽ bị trừ 50% tiền lương tháng đó”. Quy định này có hợp pháp không?",
+        "predicted_answer": "Quy định này không hợp pháp.\n\nGiải thích chi tiết: Theo Điều 102 của Bộ luật Lao động 2019, người sử dụng lao động chỉ được khấu trừ tiền lương của người lao động để bồi thường thiệt hại do làm hư hỏng dụng cụ, thiết bị, tài sản của người sử dụng lao động. Mức khấu trừ tiền lương hằng tháng không được quá 30% tiền lương thực trả hằng tháng của người lao động sau khi trích nộp các khoản bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp, thuế thu nhập cá nhân. Việc trừ 50% tiền lương tháng của người lao động vì lý do đi trễ là vi phạm quy định về khấu trừ tiền lương.\n\nCăn cứ pháp lý: \n- Bộ luật Lao động 2019, Điều 102.",
+        "token_f1": 0.2456,
+        "rouge_1": 0.2222,
+        "context_precision": 0.2,
+        "context_recall": 0.5,
+        "citation_precision": 0.25,
+        "citation_recall": 1.0,
+        "citation_f1": 0.4
+      },
+      {
+        "question": "Công ty yêu cầu người lao động ký cam kết “không được làm việc cho đối thủ cạnh tranh trong 2 năm sau khi nghỉ việc”, nếu vi phạm phải bồi thường 200 triệu đồng. Cam kết này có hiệu lực không?",
+        "predicted_answer": "Cam kết này có thể không có hiệu lực. \n\nGiải thích chi tiết: Theo quy định của pháp luật lao động Việt Nam, việc yêu cầu người lao động ký cam kết không làm việc cho đối thủ cạnh tranh sau khi nghỉ việc có thể vi phạm nguyên tắc tự do lao động. Người lao động có quyền tự do lựa chọn công việc và nơi làm việc sau khi chấm dứt hợp đồng lao động. Hơn nữa, việc yêu cầu bồi thường một khoản tiền lớn như 200 triệu đồng trong trường hợp vi phạm cam kết cũng có thể bị coi là không hợp lý và không tương xứng với thiệt hại thực tế.\n\nCăn cứ pháp lý: \n- Bộ luật Lao động 2019 không quy định về việc cấm người lao động làm việc cho đối thủ cạnh tranh sau khi nghỉ việc.\n- Điều 23 Bộ luật Lao động 2019 quy định về quyền tự do lựa chọn việc làm của người lao động. \n\nDo đó, cam kết này có thể không được công nhận và không có hiệu lực pháp lý.",
+        "token_f1": 0.2784,
+        "rouge_1": 0.2596,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "citation_f1": 0.6667
+      },
+      {
+        "question": "Công ty giao kết hợp đồng lao động với người 17 tuổi làm công việc văn phòng, nhưng không hỏi ý kiến cha mẹ. Hợp đồng này có hợp pháp không?",
+        "predicted_answer": "Hợp đồng lao động này không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại khoản 1 Điều 145 của Bộ luật Lao động 2019, khi sử dụng người từ đủ 15 tuổi đến chưa đủ 18 tuổi, người sử dụng lao động phải có sự đồng ý bằng văn bản của cha, mẹ hoặc người giám hộ của người lao động đó. Việc công ty không hỏi ý kiến cha mẹ của người 17 tuổi trước khi giao kết hợp đồng lao động là vi phạm quy định này, do đó hợp đồng lao động không có hiệu lực pháp lý.\n\nCăn cứ pháp lý: \n- Bộ luật Lao động 2019, Điều 145.",
+        "token_f1": 0.5366,
+        "rouge_1": 0.4918,
+        "context_precision": 0.1409,
+        "context_recall": 0.5,
+        "citation_precision": 0.3333,
+        "citation_recall": 1.0,
+        "citation_f1": 0.5
+      },
+      {
+        "question": "Người lao động ký HĐLĐ xác định thời hạn 12 tháng. Đến tháng thứ 11, công ty thông báo chấm dứt ngay vì “thường xuyên không hoàn thành công việc” theo nội quy. Tuy nhiên công ty không có đánh giá định kỳ bằng văn bản trước đó. Việc chấm dứt này có hợp pháp không?",
+        "predicted_answer": "Việc chấm dứt hợp đồng lao động (HĐLĐ) trong trường hợp này không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 36 của Bộ luật Lao động 2019, người sử dụng lao động có quyền đơn phương chấm dứt HĐLĐ trong trường hợp người lao động thường xuyên không hoàn thành công việc. Tuy nhiên, để thực hiện quyền này, người sử dụng lao động phải có căn cứ rõ ràng, bao gồm việc đánh giá mức độ hoàn thành công việc của người lao động. Cụ thể, quy chế đánh giá mức độ hoàn thành công việc phải được ban hành và tham khảo ý kiến của tổ chức đại diện người lao động tại cơ sở (nếu có). Nếu công ty không có đánh giá định kỳ bằng văn bản trước đó, việc chấm dứt HĐLĐ sẽ không có cơ sở pháp lý và có thể bị coi là trái pháp luật.\n\nCăn cứ pháp lý:\n- Điều 36. Quyền đơn phương chấm dứt hợp đồng lao động của người sử dụng lao động (Bộ luật Lao động 2019).",
+        "token_f1": 0.651,
+        "rouge_1": 0.6694,
+        "context_precision": 0.1667,
+        "context_recall": 0.75,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty ký HĐLĐ với người lao động, nhưng trong hợp đồng ghi “mức lương đã bao gồm tiền làm thêm giờ”. Sau đó công ty không trả thêm tiền khi người lao động làm thêm. Thỏa thuận này có hợp pháp không?",
+        "predicted_answer": "Thỏa thuận ghi \"mức lương đã bao gồm tiền làm thêm giờ\" trong hợp đồng lao động là không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 90 của Bộ luật Lao động 2019, tiền lương là số tiền mà người sử dụng lao động trả cho người lao động theo thỏa thuận để thực hiện công việc, bao gồm mức lương theo công việc hoặc chức danh, phụ cấp lương và các khoản bổ sung khác. Tuy nhiên, việc trả lương cho giờ làm thêm phải được thực hiện theo quy định tại Điều 55 của Bộ luật Lao động, trong đó quy định rõ ràng về cách tính tiền lương làm thêm giờ. Cụ thể, tiền lương làm thêm giờ phải được tính theo công thức và mức tối thiểu là 150%, 200% hoặc 300% tùy thuộc vào thời điểm làm thêm.\n\nDo đó, việc ghi trong hợp đồng rằng \"mức lương đã bao gồm tiền làm thêm giờ\" có thể dẫn đến việc người lao động không nhận được tiền lương hợp pháp cho giờ làm thêm, vi phạm quyền lợi của họ.\n\nCăn cứ pháp lý:\n- Điều 90. Tiền lương, Bộ luật Lao động 2019.\n- Điều 55. Tiền lương làm thêm giờ, Bộ luật Lao động 2019.",
+        "token_f1": 0.3823,
+        "rouge_1": 0.3866,
+        "context_precision": 0.125,
+        "context_recall": 0.0,
+        "citation_precision": 0.1429,
+        "citation_recall": 0.5,
+        "citation_f1": 0.2222
+      },
+      {
+        "question": "Công ty có 1 lao động nữ đang nuôi con dưới 12 tháng tuổi. Do nhu cầu sản xuất, công ty yêu cầu người lao động này làm thêm giờ vào buổi tối, trong nội quy công ty có quy định rằng rằng “trong những trường hợp đặc biệt mà công ty thấy cần thiết, người lao động vẫn phải làm thêm giờ”. Người lao động từ chối và bị kỷ luật. Việc kỷ luật này có hợp pháp không?",
+        "predicted_answer": "Việc kỷ luật lao động nữ đang nuôi con dưới 12 tháng tuổi vì từ chối làm thêm giờ là không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 80 Nghị định 145 năm 2020, lao động nữ trong thời gian nuôi con dưới 12 tháng tuổi có quyền được nghỉ mỗi ngày 60 phút trong thời gian làm việc để cho con bú, vắt, trữ sữa, nghỉ ngơi. Hơn nữa, việc yêu cầu lao động nữ làm thêm giờ trong trường hợp này không được phép, vì lao động nữ có quyền từ chối làm thêm giờ trong thời gian nuôi con dưới 12 tháng tuổi. Do đó, việc kỷ luật lao động nữ vì từ chối làm thêm giờ là vi phạm quyền lợi của họ.\n\nCăn cứ pháp lý:\n- Nghị định 145 năm 2020, Điều 80, Khoản 4: \"Lao động nữ trong thời gian nuôi con dưới 12 tháng tuổi có quyền được nghỉ mỗi ngày 60 phút trong thời gian làm việc để cho con bú, vắt, trữ sữa, nghỉ ngơi.\"",
+        "token_f1": 0.4016,
+        "rouge_1": 0.3768,
+        "context_precision": 0.625,
+        "context_recall": 0.0,
+        "citation_precision": 0.1667,
+        "citation_recall": 1.0,
+        "citation_f1": 0.2857
+      }
+    ],
+    "Hybrid (RRF)": [
+      {
+        "question": "Một người lao động ký hợp đồng xác định thời hạn 30 tháng với công ty X. Hết hạn 2 tháng (thời hạn thử việc luật định dành cho người lao động này), người lao động vẫn tiếp tục làm việc mà không ký hợp đồng mới. Trong thời gian này, công ty cho người lao động thử việc lại 60 ngày vì “cần đánh giá năng lực mới”. Sau đó công ty chấm dứt vì cho rằng không đạt. Công ty làm như vậy là đúng hay sai?",
+        "predicted_answer": "Công ty làm như vậy là sai.\n\nGiải thích chi tiết: Theo quy định tại Điều 20 Bộ luật Lao động 2019, khi hợp đồng lao động xác định thời hạn hết hạn mà người lao động vẫn tiếp tục làm việc mà không ký hợp đồng mới, thì hợp đồng lao động đó sẽ trở thành hợp đồng lao động không xác định thời hạn sau 30 ngày. Trong trường hợp này, người lao động đã làm việc thêm 2 tháng sau khi hợp đồng hết hạn mà không ký hợp đồng mới, nên hợp đồng của họ đã trở thành hợp đồng không xác định thời hạn.\n\nNgoài ra, theo Điều 24 Bộ luật Lao động 2019, thời gian thử việc không được vượt quá 60 ngày và không áp dụng thử việc đối với người lao động đã có hợp đồng lao động. Do đó, việc công ty yêu cầu thử việc lại đối với người lao động đã có hợp đồng lao động là không hợp pháp.\n\nCăn cứ pháp lý:\n- Điều 20. Loại hợp đồng lao động (Bộ luật Lao động 2019)\n- Điều 24. Thử việc (Bộ luật Lao động 2019)",
+        "token_f1": 0.6833,
+        "rouge_1": 0.6828,
+        "context_precision": 0.6104,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty Y thuê lại lao động từ doanh nghiệp X cho thuê lao động (có giấy phép). Người lao động làm việc được 20 tháng thì bị tai nạn lao động phải nghỉ điều trị 6 tháng (hưởng chế độ tai nạn lao động). Khi người lao động hồi phục, người lao động quyết định nghỉ việc (đúng luật), hỏi công ty Y hay doanh nghiệp X là bên có trách nhiệm trợ cấp thôi việc?",
+        "predicted_answer": "Công ty Y là bên có trách nhiệm trợ cấp thôi việc cho người lao động.\n\nGiải thích chi tiết: Theo quy định tại Điều 46 của Bộ luật Lao động 2019, người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên từ đủ 12 tháng trở lên khi hợp đồng lao động chấm dứt. Trong trường hợp này, mặc dù người lao động đã nghỉ điều trị do tai nạn lao động, nhưng thời gian làm việc thực tế của họ vẫn được tính vào thời gian làm việc để xác định trợ cấp thôi việc. Doanh nghiệp X chỉ là bên cho thuê lại lao động, còn Công ty Y là bên sử dụng lao động thực tế, nên Công ty Y sẽ có trách nhiệm chi trả trợ cấp thôi việc cho người lao động.\n\nCăn cứ pháp lý:\n- Điều 46. Trợ cấp thôi việc, Bộ luật Lao động 2019.",
+        "token_f1": 0.5351,
+        "rouge_1": 0.5462,
+        "context_precision": 0.3048,
+        "context_recall": 0.0,
+        "citation_precision": 0.75,
+        "citation_recall": 0.6667,
+        "citation_f1": 0.7059
+      },
+      {
+        "question": "Người lao động làm việc theo hợp đồng không xác định thời hạn, đã đóng bảo hiểm thất nghiệp từ đủ 12 tháng trở lên trong thời gian 24 tháng trước khi chấm dứt hợp đồng lao động. Công ty nợ lương 06 tháng không có lý do chính đáng, dẫn đến người lao động đơn phương chấm dứt hợp đồng vì lý do này. Sau khi chấm dứt, người lao động tìm được việc mới và giao kết hợp đồng load động sau 10 ngày kể từ ngày nộp đủ hồ sơ hưởng trợ cấp thất nghiệp. Người lao động có được hưởng trợ cấp thất nghiệp không?",
+        "predicted_answer": "Người lao động không được hưởng trợ cấp thất nghiệp trong trường hợp này.\n\nGiải thích chi tiết: Theo quy định tại Điều 38 Luật Việc làm, người lao động được hưởng trợ cấp thất nghiệp khi chấm dứt hợp đồng lao động theo quy định của pháp luật mà không thuộc một trong các trường hợp đơn phương chấm dứt hợp đồng lao động trái pháp luật. Trong trường hợp này, người lao động đã đơn phương chấm dứt hợp đồng lao động do công ty nợ lương 06 tháng mà không có lý do chính đáng, điều này có thể được coi là đơn phương chấm dứt hợp đồng lao động trái pháp luật. Do đó, người lao động không đủ điều kiện để hưởng trợ cấp thất nghiệp.\n\nCăn cứ pháp lý: \n- Điều 38. Điều kiện hưởng (Luật việc làm).",
+        "token_f1": 0.5515,
+        "rouge_1": 0.5571,
+        "context_precision": 0.5769,
+        "context_recall": 0.8,
+        "citation_precision": 0.4286,
+        "citation_recall": 1.0,
+        "citation_f1": 0.6
+      },
+      {
+        "question": "Công ty Z ký hợp đồng thử việc 60 ngày với nhân viên marketing (công việc không thuộc danh mục đặc thù). Sau 40 ngày, công ty chấm dứt thử việc vì “không phù hợp văn hóa doanh nghiệp” và không trả lương cho 40 ngày đã làm. Hành vi này có đúng không? Người lao động có quyền gì trong trường hợp này?",
+        "predicted_answer": "Hành vi của Công ty Z là không đúng quy định pháp luật. \n\nGiải thích chi tiết:\n1. Theo quy định tại Điều 27 Bộ luật Lao động 2019, khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động. Nếu thử việc không đạt yêu cầu, người sử dụng lao động có quyền chấm dứt hợp đồng thử việc, nhưng phải trả lương cho thời gian làm việc thực tế của người lao động.\n2. Trong trường hợp này, Công ty Z đã chấm dứt thử việc mà không trả lương cho 40 ngày làm việc của nhân viên marketing, điều này vi phạm quy định về nghĩa vụ trả lương cho người lao động.\n\nCăn cứ pháp lý:\n- Điều 27 Bộ luật Lao động 2019 quy định về kết thúc thời gian thử việc và nghĩa vụ của người sử dụng lao động trong việc thông báo kết quả và trả lương cho người lao động.\n- Điều 26 Bộ luật Lao động 2019 quy định về tiền lương thử việc, trong đó nêu rõ rằng người lao động phải được trả lương cho thời gian thử việc đã làm.\n\nNgười lao động trong trường hợp này có quyền yêu cầu Công ty Z trả lương cho 40 ngày làm việc đã thực hiện. Nếu Công ty Z không thực hiện nghĩa vụ này, người lao động có thể khiếu nại đến cơ quan lao động địa phương hoặc khởi kiện ra tòa án để bảo vệ quyền lợi hợp pháp của mình.",
+        "token_f1": 0.3343,
+        "rouge_1": 0.3297,
+        "context_precision": 0.424,
+        "context_recall": 0.6667,
+        "citation_precision": 0.25,
+        "citation_recall": 0.25,
+        "citation_f1": 0.25
+      },
+      {
+        "question": "Trong hợp đồng lao động, hai bên thỏa thuận: “30% tiền lương sẽ trả bằng hiện vật (gạo, thực phẩm) vì công ty đang khó khăn tài chính, người lao động đồng ý”. Thỏa thuận này có hiệu lực pháp lý không?",
+        "predicted_answer": "Thỏa thuận này không có hiệu lực pháp lý.\n\nGiải thích chi tiết: Theo quy định tại Điều 3 của Thông tư 10 năm 2020 của Bộ Lao động - Thương binh và Xã hội, hợp đồng lao động phải ghi rõ mức lương theo công việc hoặc chức danh, hình thức trả lương, kỳ hạn trả lương, phụ cấp lương và các khoản bổ sung khác. Tuy nhiên, việc trả lương bằng hiện vật (như gạo, thực phẩm) không được quy định trong các hình thức trả lương hợp pháp. Theo Điều 54 của Nghị định 145 năm 2020, hình thức trả lương phải được thỏa thuận và thực hiện theo quy định của pháp luật, trong đó không có quy định cho phép trả lương bằng hiện vật.\n\nCăn cứ pháp lý:\n- Thông tư 10 năm 2020 BLĐTBXH - Điều 3.\n- Nghị định 145 năm 2020 - Điều 54.",
+        "token_f1": 0.3802,
+        "rouge_1": 0.3617,
+        "context_precision": 0.0,
+        "context_recall": 0.6667,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Người lao động làm việc 10 tháng thì bị sa thải vì vi phạm kỷ luật nghiêm trọng (đánh bạc trong giờ làm). Công ty từ chối trả tiền phép năm chưa nghỉ và trợ cấp thôi việc. Quyết định của công ty có đúng không?",
+        "predicted_answer": "Quyết định của công ty không đúng.\n\nGiải thích chi tiết: Theo quy định tại Điều 125 của Bộ luật Lao động 2019, người lao động có hành vi vi phạm kỷ luật nghiêm trọng như đánh bạc trong giờ làm việc có thể bị sa thải. Tuy nhiên, công ty vẫn phải thực hiện nghĩa vụ trả tiền phép năm chưa nghỉ và trợ cấp thôi việc cho người lao động. Cụ thể, theo Điều 14 của Bộ luật Lao động, người lao động có quyền được thanh toán tiền phép năm chưa nghỉ khi chấm dứt hợp đồng lao động. Đồng thời, theo quy định tại Điều 48 của Bộ luật Lao động, người lao động có quyền được nhận trợ cấp thôi việc nếu có thời gian làm việc từ đủ 12 tháng trở lên.\n\nCăn cứ pháp lý:\n- Điều 125. Bộ luật Lao động 2019.\n- Điều 14. Bộ luật Lao động 2019.\n- Điều 48. Bộ luật Lao động 2019.",
+        "token_f1": 0.4942,
+        "rouge_1": 0.5069,
+        "context_precision": 0.625,
+        "context_recall": 0.0,
+        "citation_precision": 0.125,
+        "citation_recall": 1.0,
+        "citation_f1": 0.2222
+      },
+      {
+        "question": "Một người lao động ký đồng thời 2 hợp đồng lao động: 1 hợp đồng với công ty mẹ (18 tháng) và 1 hợp đồng với công ty con (12 tháng) cho cùng một công việc. Khi cả hai hợp đồng cùng hết hạn, công ty tính trợ cấp thôi việc chỉ trên hợp đồng có thời hạn dài hơn. Cách tính này có đúng không?",
+        "predicted_answer": "Cách tính trợ cấp thôi việc như vậy là không đúng.\n\nGiải thích chi tiết: Theo quy định tại Điều 46 của Bộ luật Lao động 2019, người lao động có quyền được tính trợ cấp thôi việc dựa trên tổng thời gian làm việc thực tế cho người sử dụng lao động. Trong trường hợp người lao động làm việc cho nhiều hợp đồng lao động kế tiếp nhau mà chưa được chi trả trợ cấp thôi việc, thời gian làm việc thực tế sẽ được tính tổng hợp từ tất cả các hợp đồng lao động, không chỉ dựa vào hợp đồng có thời hạn dài hơn.\n\nCăn cứ pháp lý:\n- Điều 46. Trợ cấp thôi việc, khoản 2: \"Thời gian làm việc để tính trợ cấp thôi việc là tổng thời gian người lao động đã làm việc thực tế cho người sử dụng lao động trừ đi thời gian người lao động đã tham gia bảo hiểm thất nghiệp theo quy định của pháp luật về bảo hiểm thất nghiệp và thời gian làm việc đã được người sử dụng lao động chi trả trợ cấp thôi việc, trợ cấp mất việc làm.\"",
+        "token_f1": 0.3571,
+        "rouge_1": 0.3231,
+        "context_precision": 0.4762,
+        "context_recall": 0.6667,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Người lao động đang mang thai 6 tháng, hợp đồng xác định thời hạn còn 3 tháng nữa hết hạn. Tuy nhiên, do nhận thấy năng suất lao động của người lao động nữ không còn được như trước, công ty và thông báo chấm dứt hợp đồng lao động, hứa sẽ trả đầy đủ lương cho 03 tháng còn lại của hợp đồng. Công ty làm như vậy có đúng ko?",
+        "predicted_answer": "Công ty không được chấm dứt hợp đồng lao động với người lao động nữ đang mang thai 6 tháng. \n\nGiải thích chi tiết: Theo quy định tại Điều 137 của Bộ luật Lao động 2019, người sử dụng lao động không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do mang thai. Việc chấm dứt hợp đồng lao động trong trường hợp này là trái pháp luật, bất kể công ty có hứa trả lương cho 03 tháng còn lại hay không.\n\nCăn cứ pháp lý:\n- Điều 137. Bảo vệ thai sản, Bộ luật Lao động 2019: \"Người sử dụng lao động không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do mang thai...\"",
+        "token_f1": 0.6421,
+        "rouge_1": 0.6393,
+        "context_precision": 0.4803,
+        "context_recall": 0.8,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty sử dụng 25 lao động là người khuyết tật. Công ty có được giảm mức đóng BHTN cho những lao động này không?",
+        "predicted_answer": "Công ty không được giảm mức đóng bảo hiểm thất nghiệp (BHTN) cho những lao động là người khuyết tật vì quy định chỉ áp dụng cho người sử dụng lao động có số lượng lao động dưới 10 người.\n\nGiải thích chi tiết: Theo quy định tại Điều 5 của Nghị định 374 hướng dẫn Luật việc làm về bảo hiểm thất nghiệp, người sử dụng lao động khi tuyển dụng mới và sử dụng người lao động là người khuyết tật được giảm mức đóng BHTN từ 1% xuống 0% chỉ trong thời gian không quá 12 tháng đầu kể từ khi tuyển mới người lao động khuyết tật. Tuy nhiên, quy định này không áp dụng cho doanh nghiệp có từ 10 lao động trở lên.\n\nCăn cứ pháp lý:\n- Nghị định 374 hướng dẫn Luật việc làm về bảo hiểm thất nghiệp - Điều 5.",
+        "token_f1": 0.6387,
+        "rouge_1": 0.6383,
+        "context_precision": 0.2917,
+        "context_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Tôi là người Công giáo và trong hợp đồng lao động ký với công ty, tôi còn được nghỉ phép hưởng nguyên lương vào ngày 25/12 hàng năm. Cho tôi hỏi việc công ty cho tôi nghỉ phép như vậy là bắt buộc hay chỉ là một chế độ đặc biệt?",
+        "predicted_answer": "Việc công ty cho bạn nghỉ phép hưởng nguyên lương vào ngày 25/12 hàng năm không phải là quy định bắt buộc theo pháp luật lao động Việt Nam, mà là một chế độ đặc biệt mà công ty áp dụng cho bạn.\n\nGiải thích chi tiết: Theo Bộ luật Lao động 2019, người lao động có quyền được nghỉ hằng năm theo quy định tại Điều 113, nhưng các ngày nghỉ cụ thể như ngày lễ, tết hay các ngày nghỉ đặc biệt khác có thể được quy định theo thỏa thuận trong hợp đồng lao động hoặc quy chế của công ty. Nếu trong hợp đồng lao động của bạn có điều khoản quy định về việc nghỉ vào ngày 25/12, thì đó là một chế độ đặc biệt mà công ty áp dụng cho bạn, không phải là quy định chung của pháp luật.\n\nCăn cứ pháp lý: \n- Điều 113. Nghỉ hằng năm, Bộ luật Lao động 2019.",
+        "token_f1": 0.4492,
+        "rouge_1": 0.4294,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "citation_f1": 0.6667
+      },
+      {
+        "question": "Công ty chậm đóng BHXH bắt buộc 7 tháng cho người lao động. Vào thời điểm đóng cho 7 tháng đó, Công ty cho rằng chỉ đồng ý đóng số tiền gốc. Công ty có đúng không?",
+        "predicted_answer": "Công ty không đúng khi chỉ đồng ý đóng số tiền gốc cho 7 tháng chậm đóng bảo hiểm xã hội bắt buộc.\n\nGiải thích chi tiết: Theo quy định tại Điều 39 Nghị định 12 năm 2022, nếu người sử dụng lao động chậm đóng bảo hiểm xã hội bắt buộc, họ phải không chỉ đóng đủ số tiền bảo hiểm xã hội bắt buộc mà còn phải nộp khoản tiền lãi bằng 02 lần mức lãi suất đầu tư quỹ bảo hiểm xã hội bình quân của năm trước liền kề tính trên số tiền, thời gian chậm đóng. Do đó, công ty phải thực hiện nghĩa vụ đóng cả số tiền gốc và lãi chậm đóng.\n\nCăn cứ pháp lý:\n- Nghị định 12 năm 2022, Điều 39, khoản 10.",
+        "token_f1": 0.49,
+        "rouge_1": 0.5059,
+        "context_precision": 0.2209,
+        "context_recall": 0.6667,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Người lao động bị sa thải vì tiết lộ bí mật kinh doanh. Đồng thời công ty đang nợ lương làm thêm giờ 3 tháng. Người lao động khiếu nại đòi lương làm thêm và trợ cấp thôi việc. Công ty cho rằng sa thải nên “không phải trả gì”. Công ty có đúng không?",
+        "predicted_answer": "Công ty không đúng khi cho rằng không phải trả gì. \n\nGiải thích chi tiết: Theo quy định tại Điều 125 của Bộ luật Lao động 2019, người sử dụng lao động có quyền sa thải người lao động trong trường hợp người lao động có hành vi tiết lộ bí mật kinh doanh. Tuy nhiên, việc sa thải không đồng nghĩa với việc công ty không có nghĩa vụ thanh toán các khoản tiền lương làm thêm giờ và trợ cấp thôi việc. Theo Điều 4 của Nghị định 12 năm 2022, nếu công ty sa thải trái quy định, họ vẫn phải trả đủ tiền lương cho những ngày làm việc, bao gồm cả lương làm thêm giờ mà công ty đang nợ. \n\nCăn cứ pháp lý:\n- Điều 125. Bộ luật Lao động 2019.\n- Điều 4. Nghị định 12 năm 2022.",
+        "token_f1": 0.558,
+        "rouge_1": 0.5867,
+        "context_precision": 0.8524,
+        "context_recall": 0.8333,
+        "citation_precision": 0.1429,
+        "citation_recall": 0.5,
+        "citation_f1": 0.2222
+      },
+      {
+        "question": "Người lao động ký hợp đồng xác định thời hạn 12 tháng. Sau 3 tháng làm việc, hai bên thỏa thuận kéo dài thời gian thử việc thêm 1 tháng nữa vì “cần đánh giá thêm”. Thỏa thuận này có hợp pháp không?",
+        "predicted_answer": "Thỏa thuận kéo dài thời gian thử việc thêm 1 tháng nữa là không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 24 và Điều 25 của Bộ luật Lao động 2019, thời gian thử việc được quy định cụ thể và chỉ được thực hiện một lần cho một công việc. Đối với hợp đồng lao động xác định thời hạn 12 tháng, thời gian thử việc tối đa là 30 ngày. Nếu người lao động đã thử việc 3 tháng, thì không thể kéo dài thêm thời gian thử việc nữa. \n\nCăn cứ pháp lý:\n- Điều 24, Bộ luật Lao động 2019: \"Không áp dụng thử việc đối với người lao động giao kết hợp đồng lao động có thời hạn dưới 01 tháng.\"\n- Điều 25, Bộ luật Lao động 2019: \"Thời gian thử việc do hai bên thỏa thuận căn cứ vào tính chất và mức độ phức tạp của công việc nhưng chỉ được thử việc một lần đối với một công việc.\"",
+        "token_f1": 0.3733,
+        "rouge_1": 0.3523,
+        "context_precision": 0.6111,
+        "context_recall": 0.0,
+        "citation_precision": 0.75,
+        "citation_recall": 1.0,
+        "citation_f1": 0.8571
+      },
+      {
+        "question": "Công ty quy định trong nội quy: “Người lao động đi trễ 3 lần trong tháng sẽ bị trừ 50% tiền lương tháng đó”. Quy định này có hợp pháp không?",
+        "predicted_answer": "Quy định này không hợp pháp.\n\nGiải thích chi tiết: Theo Điều 102 của Bộ luật Lao động 2019, người sử dụng lao động chỉ được khấu trừ tiền lương của người lao động để bồi thường thiệt hại do làm hư hỏng dụng cụ, thiết bị, tài sản của người sử dụng lao động. Mức khấu trừ tiền lương hằng tháng không được quá 30% tiền lương thực trả hằng tháng của người lao động sau khi trích nộp các khoản bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp, thuế thu nhập cá nhân. Việc trừ 50% tiền lương tháng của người lao động vì lý do đi trễ là vi phạm quy định về khấu trừ tiền lương.\n\nCăn cứ pháp lý: \n- Điều 102. Khấu trừ tiền lương, Bộ luật Lao động 2019.",
+        "token_f1": 0.24,
+        "rouge_1": 0.2162,
+        "context_precision": 0.6429,
+        "context_recall": 0.5,
+        "citation_precision": 0.25,
+        "citation_recall": 1.0,
+        "citation_f1": 0.4
+      },
+      {
+        "question": "Công ty yêu cầu người lao động ký cam kết “không được làm việc cho đối thủ cạnh tranh trong 2 năm sau khi nghỉ việc”, nếu vi phạm phải bồi thường 200 triệu đồng. Cam kết này có hiệu lực không?",
+        "predicted_answer": "Cam kết này có thể không có hiệu lực. \n\nGiải thích chi tiết: Theo quy định của pháp luật lao động Việt Nam, các điều khoản trong hợp đồng lao động hoặc cam kết không được trái với quy định của pháp luật. Việc yêu cầu người lao động không được làm việc cho đối thủ cạnh tranh trong thời gian dài (2 năm) có thể bị coi là hạn chế quyền tự do lao động của người lao động, điều này có thể vi phạm quy định tại Điều 23 của Bộ luật Lao động 2019, trong đó quy định về quyền tự do lựa chọn việc làm của người lao động. Hơn nữa, mức bồi thường 200 triệu đồng cũng có thể bị coi là không hợp lý và không tương xứng với thiệt hại thực tế.\n\nCăn cứ pháp lý: \n- Bộ luật Lao động 2019, Điều 23 về quyền tự do lựa chọn việc làm của người lao động.",
+        "token_f1": 0.304,
+        "rouge_1": 0.2781,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.2,
+        "citation_recall": 1.0,
+        "citation_f1": 0.3333
+      },
+      {
+        "question": "Công ty giao kết hợp đồng lao động với người 17 tuổi làm công việc văn phòng, nhưng không hỏi ý kiến cha mẹ. Hợp đồng này có hợp pháp không?",
+        "predicted_answer": "Hợp đồng lao động này không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 18 của Bộ luật Lao động 2019, người lao động từ đủ 15 tuổi đến chưa đủ 18 tuổi khi giao kết hợp đồng lao động phải có sự đồng ý bằng văn bản của người đại diện theo pháp luật (thường là cha mẹ hoặc người giám hộ). Trong trường hợp này, công ty đã giao kết hợp đồng lao động với người 17 tuổi mà không hỏi ý kiến cha mẹ, do đó hợp đồng này không đáp ứng yêu cầu về sự đồng ý của người đại diện theo pháp luật và sẽ không có hiệu lực pháp lý.\n\nCăn cứ pháp lý:\n- Điều 18. Thẩm quyền giao kết hợp đồng lao động (Bộ luật Lao động 2019).",
+        "token_f1": 0.5106,
+        "rouge_1": 0.4638,
+        "context_precision": 0.6984,
+        "context_recall": 1.0,
+        "citation_precision": 0.75,
+        "citation_recall": 1.0,
+        "citation_f1": 0.8571
+      },
+      {
+        "question": "Người lao động ký HĐLĐ xác định thời hạn 12 tháng. Đến tháng thứ 11, công ty thông báo chấm dứt ngay vì “thường xuyên không hoàn thành công việc” theo nội quy. Tuy nhiên công ty không có đánh giá định kỳ bằng văn bản trước đó. Việc chấm dứt này có hợp pháp không?",
+        "predicted_answer": "Việc chấm dứt hợp đồng lao động của công ty trong trường hợp này không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 36, Bộ luật Lao động 2019, người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động khi người lao động thường xuyên không hoàn thành công việc. Tuy nhiên, việc đánh giá mức độ hoàn thành công việc phải được xác định theo tiêu chí đánh giá mà người sử dụng lao động đã ban hành, và phải tham khảo ý kiến của tổ chức đại diện người lao động tại cơ sở nếu có. Trong trường hợp này, công ty không có đánh giá định kỳ bằng văn bản trước đó, điều này có nghĩa là công ty không thực hiện đúng quy trình đánh giá và thông báo cho người lao động về việc không hoàn thành công việc. Do đó, việc chấm dứt hợp đồng lao động ngay lập tức là không hợp pháp.\n\nCăn cứ pháp lý: \n- Điều 36, Bộ luật Lao động 2019.",
+        "token_f1": 0.6327,
+        "rouge_1": 0.6581,
+        "context_precision": 0.375,
+        "context_recall": 0.6667,
+        "citation_precision": 0.6667,
+        "citation_recall": 1.0,
+        "citation_f1": 0.8
+      },
+      {
+        "question": "Công ty ký HĐLĐ với người lao động, nhưng trong hợp đồng ghi “mức lương đã bao gồm tiền làm thêm giờ”. Sau đó công ty không trả thêm tiền khi người lao động làm thêm. Thỏa thuận này có hợp pháp không?",
+        "predicted_answer": "Thỏa thuận ghi \"mức lương đã bao gồm tiền làm thêm giờ\" trong hợp đồng lao động là không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 90 của Bộ luật Lao động 2019, tiền lương là số tiền mà người sử dụng lao động trả cho người lao động theo thỏa thuận để thực hiện công việc, bao gồm mức lương theo công việc hoặc chức danh, phụ cấp lương và các khoản bổ sung khác. Tuy nhiên, việc trả lương cho thời gian làm thêm giờ phải được tính riêng và không thể bao gồm trong mức lương cơ bản. Điều này nhằm bảo đảm quyền lợi của người lao động khi làm thêm giờ, theo quy định tại Điều 55 Nghị định 145 năm 2020, người lao động có quyền được trả lương làm thêm giờ theo mức tối thiểu là 150%, 200% hoặc 300% tùy thuộc vào thời gian làm thêm.\n\nCăn cứ pháp lý:\n- Điều 90. Tiền lương, Bộ luật Lao động 2019.\n- Điều 55. Tiền lương làm thêm giờ, Nghị định 145 năm 2020.",
+        "token_f1": 0.4275,
+        "rouge_1": 0.4167,
+        "context_precision": 0.5038,
+        "context_recall": 0.0,
+        "citation_precision": 0.125,
+        "citation_recall": 0.5,
+        "citation_f1": 0.2
+      },
+      {
+        "question": "Công ty có 1 lao động nữ đang nuôi con dưới 12 tháng tuổi. Do nhu cầu sản xuất, công ty yêu cầu người lao động này làm thêm giờ vào buổi tối, trong nội quy công ty có quy định rằng rằng “trong những trường hợp đặc biệt mà công ty thấy cần thiết, người lao động vẫn phải làm thêm giờ”. Người lao động từ chối và bị kỷ luật. Việc kỷ luật này có hợp pháp không?",
+        "predicted_answer": "Việc kỷ luật lao động nữ đang nuôi con dưới 12 tháng tuổi vì từ chối làm thêm giờ vào buổi tối là không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 137 của Bộ luật Lao động 2019, người sử dụng lao động không được sử dụng lao động nữ đang nuôi con dưới 12 tháng tuổi làm thêm giờ, làm việc ban đêm hoặc đi công tác xa, trừ trường hợp được người lao động đồng ý. Do đó, việc công ty yêu cầu lao động nữ này làm thêm giờ vào buổi tối mà không có sự đồng ý của người lao động là vi phạm quy định pháp luật. Hơn nữa, nội quy công ty không thể trái với quy định của pháp luật, và việc yêu cầu làm thêm giờ trong trường hợp này là không hợp lệ.\n\nCăn cứ pháp lý:\n- Điều 137. Bảo vệ thai sản, Bộ luật Lao động 2019.\n- Điều 69. Nội quy lao động, Nghị định 145 năm 2020.",
+        "token_f1": 0.5726,
+        "rouge_1": 0.5572,
+        "context_precision": 0.4052,
+        "context_recall": 1.0,
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "citation_f1": 0.6667
+      }
+    ],
+    "Dense + Self-Reflection": [
+      {
+        "question": "Một người lao động ký hợp đồng xác định thời hạn 30 tháng với công ty X. Hết hạn 2 tháng (thời hạn thử việc luật định dành cho người lao động này), người lao động vẫn tiếp tục làm việc mà không ký hợp đồng mới. Trong thời gian này, công ty cho người lao động thử việc lại 60 ngày vì “cần đánh giá năng lực mới”. Sau đó công ty chấm dứt vì cho rằng không đạt. Công ty làm như vậy là đúng hay sai?",
+        "predicted_answer": "Công ty làm như vậy là sai.\n\nGiải thích chi tiết: Theo quy định tại Điều 20 Bộ luật Lao động 2019, khi hợp đồng lao động xác định thời hạn hết hạn mà người lao động vẫn tiếp tục làm việc mà không ký hợp đồng mới, thì hợp đồng lao động đó sẽ trở thành hợp đồng lao động không xác định thời hạn sau 30 ngày. Trong trường hợp này, người lao động đã làm việc thêm 2 tháng sau khi hợp đồng hết hạn mà không ký hợp đồng mới, do đó, hợp đồng của họ đã trở thành hợp đồng không xác định thời hạn.\n\nNgoài ra, theo Điều 24 Bộ luật Lao động 2019, thời gian thử việc không được vượt quá 60 ngày và không áp dụng thử việc đối với hợp đồng lao động có thời hạn dưới 01 tháng. Trong trường hợp này, việc công ty cho người lao động thử việc lại 60 ngày là không hợp lý, vì người lao động đã có hợp đồng lao động không xác định thời hạn và không thể thử việc lại.\n\nCăn cứ pháp lý:\n- Điều 20. Loại hợp đồng lao động (Bộ luật Lao động 2019)\n- Điều 24. Thử việc (Bộ luật Lao động 2019)",
+        "token_f1": 0.672,
+        "rouge_1": 0.6711,
+        "context_precision": 0.6111,
+        "context_recall": 0.8,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty Y thuê lại lao động từ doanh nghiệp X cho thuê lao động (có giấy phép). Người lao động làm việc được 20 tháng thì bị tai nạn lao động phải nghỉ điều trị 6 tháng (hưởng chế độ tai nạn lao động). Khi người lao động hồi phục, người lao động quyết định nghỉ việc (đúng luật), hỏi công ty Y hay doanh nghiệp X là bên có trách nhiệm trợ cấp thôi việc?",
+        "predicted_answer": "Công ty Y là bên có trách nhiệm trợ cấp thôi việc cho người lao động.\n\nGiải thích chi tiết: Theo quy định tại Điều 46 của Bộ luật Lao động 2019, người sử dụng lao động có trách nhiệm trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên từ đủ 12 tháng trở lên khi hợp đồng lao động chấm dứt. Trong trường hợp này, mặc dù người lao động đã nghỉ điều trị do tai nạn lao động, nhưng thời gian làm việc của họ vẫn được tính vào thời gian làm việc thực tế cho người sử dụng lao động (Công ty Y). Do đó, khi người lao động quyết định nghỉ việc, Công ty Y sẽ phải thực hiện nghĩa vụ chi trả trợ cấp thôi việc.\n\nCăn cứ pháp lý:\n- Điều 46. Trợ cấp thôi việc, Bộ luật Lao động 2019.",
+        "token_f1": 0.5404,
+        "rouge_1": 0.5463,
+        "context_precision": 0.4481,
+        "context_recall": 0.0,
+        "citation_precision": 0.75,
+        "citation_recall": 0.6667,
+        "citation_f1": 0.7059
+      },
+      {
+        "question": "Người lao động làm việc theo hợp đồng không xác định thời hạn, đã đóng bảo hiểm thất nghiệp từ đủ 12 tháng trở lên trong thời gian 24 tháng trước khi chấm dứt hợp đồng lao động. Công ty nợ lương 06 tháng không có lý do chính đáng, dẫn đến người lao động đơn phương chấm dứt hợp đồng vì lý do này. Sau khi chấm dứt, người lao động tìm được việc mới và giao kết hợp đồng load động sau 10 ngày kể từ ngày nộp đủ hồ sơ hưởng trợ cấp thất nghiệp. Người lao động có được hưởng trợ cấp thất nghiệp không?",
+        "predicted_answer": "Người lao động không được hưởng trợ cấp thất nghiệp trong trường hợp này.\n\nGiải thích chi tiết: Theo quy định tại Điều 38 Luật Việc làm, người lao động được hưởng trợ cấp thất nghiệp khi chấm dứt hợp đồng lao động theo quy định của pháp luật mà không thuộc một trong các trường hợp đơn phương chấm dứt hợp đồng lao động trái pháp luật. Trong trường hợp này, người lao động đã đơn phương chấm dứt hợp đồng lao động do công ty nợ lương 06 tháng mà không có lý do chính đáng, điều này được coi là đơn phương chấm dứt hợp đồng trái pháp luật. Do đó, người lao động không đủ điều kiện để hưởng trợ cấp thất nghiệp.\n\nCăn cứ pháp lý:\n- Điều 38. Điều kiện hưởng, Luật Việc làm.",
+        "token_f1": 0.5597,
+        "rouge_1": 0.5648,
+        "context_precision": 0.5,
+        "context_recall": 0.0,
+        "citation_precision": 0.4286,
+        "citation_recall": 1.0,
+        "citation_f1": 0.6
+      },
+      {
+        "question": "Công ty Z ký hợp đồng thử việc 60 ngày với nhân viên marketing (công việc không thuộc danh mục đặc thù). Sau 40 ngày, công ty chấm dứt thử việc vì “không phù hợp văn hóa doanh nghiệp” và không trả lương cho 40 ngày đã làm. Hành vi này có đúng không? Người lao động có quyền gì trong trường hợp này?",
+        "predicted_answer": "Hành vi của công ty Z trong trường hợp này là không đúng. \n\nGiải thích chi tiết:\n1. Theo quy định tại Điều 27 của Bộ luật Lao động 2019, khi kết thúc thời gian thử việc, người sử dụng lao động phải thông báo kết quả thử việc cho người lao động. Nếu thử việc không đạt yêu cầu, công ty có quyền chấm dứt hợp đồng thử việc, nhưng phải trả lương cho thời gian làm việc thực tế của người lao động.\n2. Việc công ty Z không trả lương cho 40 ngày làm việc là vi phạm quyền lợi của người lao động. Người lao động có quyền yêu cầu công ty trả lương cho thời gian đã làm việc.\n\nCăn cứ pháp lý:\n- Điều 27. Kết thúc thời gian thử việc, Bộ luật Lao động 2019.",
+        "token_f1": 0.4595,
+        "rouge_1": 0.452,
+        "context_precision": 0.3036,
+        "context_recall": 0.6667,
+        "citation_precision": 0.3333,
+        "citation_recall": 0.25,
+        "citation_f1": 0.2857
+      },
+      {
+        "question": "Trong hợp đồng lao động, hai bên thỏa thuận: “30% tiền lương sẽ trả bằng hiện vật (gạo, thực phẩm) vì công ty đang khó khăn tài chính, người lao động đồng ý”. Thỏa thuận này có hiệu lực pháp lý không?",
+        "predicted_answer": "Thỏa thuận này không có hiệu lực pháp lý.\n\nGiải thích chi tiết: Theo quy định tại Điều 90 của Bộ luật Lao động 2019, tiền lương của người lao động phải được trả bằng tiền, trừ một số trường hợp đặc biệt được quy định tại pháp luật. Việc thỏa thuận trả 30% tiền lương bằng hiện vật (gạo, thực phẩm) không phù hợp với quy định này, vì tiền lương phải được trả bằng tiền mặt, trừ khi có quy định khác trong pháp luật.\n\nCăn cứ pháp lý: \n- Điều 90. Hình thức trả lương (Bộ luật Lao động 2019).",
+        "token_f1": 0.5,
+        "rouge_1": 0.4805,
+        "context_precision": 0.0,
+        "context_recall": 0.3333,
+        "citation_precision": 0.3333,
+        "citation_recall": 1.0,
+        "citation_f1": 0.5
+      },
+      {
+        "question": "Người lao động làm việc 10 tháng thì bị sa thải vì vi phạm kỷ luật nghiêm trọng (đánh bạc trong giờ làm). Công ty từ chối trả tiền phép năm chưa nghỉ và trợ cấp thôi việc. Quyết định của công ty có đúng không?",
+        "predicted_answer": "Quyết định của công ty không hoàn toàn đúng.\n\nGiải thích chi tiết:\nTheo quy định tại Điều 125 của Bộ luật Lao động 2019, người lao động có hành vi vi phạm kỷ luật lao động nghiêm trọng, như đánh bạc trong giờ làm, có thể bị sa thải. Tuy nhiên, khi sa thải, người sử dụng lao động vẫn phải thực hiện nghĩa vụ thanh toán các khoản tiền liên quan đến quyền lợi của người lao động, bao gồm tiền phép năm chưa nghỉ và trợ cấp thôi việc (nếu đủ điều kiện).\n\nCăn cứ pháp lý:\n- Điều 125. Áp dụng hình thức xử lý kỷ luật sa thải (Bộ luật Lao động 2019).\n- Điều 14. Trợ cấp thôi việc (Bộ luật Lao động 2019) quy định về việc người lao động được nhận trợ cấp thôi việc khi chấm dứt hợp đồng lao động.\n\nDo đó, công ty cần phải trả tiền phép năm chưa nghỉ và trợ cấp thôi việc cho người lao động, trừ khi có quy định khác trong hợp đồng lao động hoặc nội quy lao động mà người lao động đã đồng ý.",
+        "token_f1": 0.4931,
+        "rouge_1": 0.5083,
+        "context_precision": 0.25,
+        "context_recall": 0.0,
+        "citation_precision": 0.125,
+        "citation_recall": 1.0,
+        "citation_f1": 0.2222
+      },
+      {
+        "question": "Một người lao động ký đồng thời 2 hợp đồng lao động: 1 hợp đồng với công ty mẹ (18 tháng) và 1 hợp đồng với công ty con (12 tháng) cho cùng một công việc. Khi cả hai hợp đồng cùng hết hạn, công ty tính trợ cấp thôi việc chỉ trên hợp đồng có thời hạn dài hơn. Cách tính này có đúng không?",
+        "predicted_answer": "Cách tính trợ cấp thôi việc như vậy là không đúng.\n\nGiải thích chi tiết: Theo quy định tại Điều 46 của Bộ luật Lao động 2019, người lao động có quyền được tính trợ cấp thôi việc dựa trên tổng thời gian làm việc thực tế cho người sử dụng lao động. Trong trường hợp này, người lao động đã ký kết hai hợp đồng lao động với hai công ty khác nhau (công ty mẹ và công ty con) cho cùng một công việc. Do đó, thời gian làm việc thực tế của người lao động cho cả hai hợp đồng này cần được cộng dồn lại để tính trợ cấp thôi việc.\n\nCăn cứ pháp lý:\n- Điều 46. Trợ cấp thôi việc, Bộ luật Lao động 2019.",
+        "token_f1": 0.4601,
+        "rouge_1": 0.4327,
+        "context_precision": 0.2866,
+        "context_recall": 0.0,
+        "citation_precision": 0.3333,
+        "citation_recall": 1.0,
+        "citation_f1": 0.5
+      },
+      {
+        "question": "Người lao động đang mang thai 6 tháng, hợp đồng xác định thời hạn còn 3 tháng nữa hết hạn. Tuy nhiên, do nhận thấy năng suất lao động của người lao động nữ không còn được như trước, công ty và thông báo chấm dứt hợp đồng lao động, hứa sẽ trả đầy đủ lương cho 03 tháng còn lại của hợp đồng. Công ty làm như vậy có đúng ko?",
+        "predicted_answer": "Công ty không được phép chấm dứt hợp đồng lao động với người lao động nữ đang mang thai, ngay cả khi năng suất lao động giảm.\n\nGiải thích chi tiết: Theo quy định tại Điều 137 của Bộ luật Lao động 2019, người sử dụng lao động không được sa thải hoặc đơn phương chấm dứt hợp đồng lao động đối với người lao động vì lý do mang thai. Điều này có nghĩa là việc chấm dứt hợp đồng lao động trong trường hợp này là trái pháp luật, bất kể công ty có hứa trả lương cho 03 tháng còn lại hay không.\n\nCăn cứ pháp lý:\n- Điều 137. Bảo vệ thai sản, Bộ luật Lao động 2019.",
+        "token_f1": 0.6275,
+        "rouge_1": 0.6341,
+        "context_precision": 0.2833,
+        "context_recall": 0.6,
+        "citation_precision": 0.75,
+        "citation_recall": 1.0,
+        "citation_f1": 0.8571
+      },
+      {
+        "question": "Công ty sử dụng 25 lao động là người khuyết tật. Công ty có được giảm mức đóng BHTN cho những lao động này không?",
+        "predicted_answer": "Công ty không được giảm mức đóng Bảo hiểm thất nghiệp (BHTN) cho những lao động là người khuyết tật.\n\nGiải thích chi tiết: Theo quy định tại Điều 218 của Bộ luật Lao động 2019, người sử dụng lao động sử dụng dưới 10 lao động có thể được miễn, giảm một số thủ tục theo quy định của Chính phủ. Tuy nhiên, công ty của bạn sử dụng 25 lao động, do đó không thuộc trường hợp được miễn, giảm thủ tục này.\n\nCăn cứ pháp lý: \n- Điều 218. Miễn, giảm thủ tục đối với trường hợp sử dụng dưới 10 lao động (Bộ luật Lao động 2019).",
+        "token_f1": 0.4,
+        "rouge_1": 0.4125,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Tôi là người Công giáo và trong hợp đồng lao động ký với công ty, tôi còn được nghỉ phép hưởng nguyên lương vào ngày 25/12 hàng năm. Cho tôi hỏi việc công ty cho tôi nghỉ phép như vậy là bắt buộc hay chỉ là một chế độ đặc biệt?",
+        "predicted_answer": "Việc công ty cho bạn nghỉ phép hưởng nguyên lương vào ngày 25/12 hàng năm không phải là quy định bắt buộc theo pháp luật lao động Việt Nam, mà là một chế độ đặc biệt mà công ty đã thỏa thuận trong hợp đồng lao động với bạn.\n\nGiải thích chi tiết: Theo quy định của Bộ luật Lao động 2019, người lao động có quyền nghỉ hằng năm, nghỉ lễ, tết theo quy định tại Điều 112 và Điều 113. Tuy nhiên, việc nghỉ vào ngày 25/12 không nằm trong danh sách các ngày lễ, tết được quy định bắt buộc. Do đó, nếu công ty bạn quy định trong hợp đồng lao động rằng bạn được nghỉ vào ngày này và hưởng nguyên lương, thì đây là một chế độ ưu đãi mà công ty dành cho bạn, không phải là nghĩa vụ pháp lý.\n\nCăn cứ pháp lý: \n- Bộ luật Lao động 2019, Điều 112 (Nghỉ lễ, tết) và Điều 113 (Nghỉ hằng năm).",
+        "token_f1": 0.4938,
+        "rouge_1": 0.4731,
+        "context_precision": 0.0,
+        "context_recall": 0.5,
+        "citation_precision": 0.6,
+        "citation_recall": 1.0,
+        "citation_f1": 0.75
+      },
+      {
+        "question": "Công ty chậm đóng BHXH bắt buộc 7 tháng cho người lao động. Vào thời điểm đóng cho 7 tháng đó, Công ty cho rằng chỉ đồng ý đóng số tiền gốc. Công ty có đúng không?",
+        "predicted_answer": "Công ty không đúng khi chỉ đồng ý đóng số tiền gốc cho 7 tháng chậm đóng bảo hiểm xã hội bắt buộc.\n\nGiải thích chi tiết: Theo quy định tại Điều 40 của Luật Bảo hiểm xã hội 2024, khi có hành vi chậm đóng bảo hiểm xã hội bắt buộc, công ty phải không chỉ đóng đủ số tiền gốc mà còn phải nộp thêm khoản tiền lãi chậm đóng. Cụ thể, công ty phải nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội chậm đóng và số ngày chậm đóng vào quỹ bảo hiểm xã hội.\n\nCăn cứ pháp lý:\n- Điều 40. Biện pháp xử lý hành vi chậm đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp (Luật Bảo hiểm xã hội 2024).",
+        "token_f1": 0.5813,
+        "rouge_1": 0.593,
+        "context_precision": 0.15,
+        "context_recall": 0.5,
+        "citation_precision": 0.75,
+        "citation_recall": 1.0,
+        "citation_f1": 0.8571
+      },
+      {
+        "question": "Người lao động bị sa thải vì tiết lộ bí mật kinh doanh. Đồng thời công ty đang nợ lương làm thêm giờ 3 tháng. Người lao động khiếu nại đòi lương làm thêm và trợ cấp thôi việc. Công ty cho rằng sa thải nên “không phải trả gì”. Công ty có đúng không?",
+        "predicted_answer": "Công ty không đúng trong trường hợp này.\n\nGiải thích chi tiết:\n1. Theo quy định tại Điều 125 của Bộ luật Lao động 2019, người lao động có hành vi tiết lộ bí mật kinh doanh có thể bị xử lý kỷ luật sa thải. Tuy nhiên, việc sa thải không đồng nghĩa với việc công ty không phải thực hiện nghĩa vụ thanh toán các khoản tiền liên quan đến lương và trợ cấp thôi việc.\n   \n2. Theo Điều 4 của Nghị định 12 năm 2022, công ty có trách nhiệm phải trả đủ tiền lương cho người lao động, bao gồm cả khoản tiền lương làm thêm giờ mà công ty đã nợ trong 3 tháng. \n\n3. Ngoài ra, theo Điều 8 của Nghị định 145 năm 2020, công ty cũng phải chi trả trợ cấp thôi việc cho người lao động nếu họ đã làm việc thường xuyên từ đủ 12 tháng trở lên và bị mất việc làm.\n\nCăn cứ pháp lý:\n- Điều 125 Bộ luật Lao động 2019.\n- Điều 4 Nghị định 12 năm 2022.\n- Điều 8 Nghị định 145 năm 2020. \n\nDo đó, công ty phải trả lương làm thêm giờ và trợ cấp thôi việc cho người lao động, bất kể việc sa thải.",
+        "token_f1": 0.5101,
+        "rouge_1": 0.5368,
+        "context_precision": 0.531,
+        "context_recall": 0.6,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Người lao động ký hợp đồng xác định thời hạn 12 tháng. Sau 3 tháng làm việc, hai bên thỏa thuận kéo dài thời gian thử việc thêm 1 tháng nữa vì “cần đánh giá thêm”. Thỏa thuận này có hợp pháp không?",
+        "predicted_answer": "Thỏa thuận kéo dài thời gian thử việc thêm 1 tháng nữa là không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 24 của Bộ luật Lao động 2019, thời gian thử việc không được vượt quá 60 ngày đối với công việc có yêu cầu trình độ chuyên môn kỹ thuật từ cao đẳng trở lên và không quá 30 ngày đối với công việc khác. Đặc biệt, đối với hợp đồng lao động có thời hạn dưới 1 tháng, không áp dụng thử việc. Trong trường hợp này, hợp đồng lao động của người lao động là 12 tháng, do đó thời gian thử việc có thể tối đa là 2 tháng. Tuy nhiên, nếu đã thử việc 3 tháng, việc kéo dài thêm 1 tháng nữa là không hợp pháp vì đã vượt quá thời gian thử việc quy định.\n\nCăn cứ pháp lý:\n- Điều 24. Thử việc, Bộ luật Lao động 2019.",
+        "token_f1": 0.2897,
+        "rouge_1": 0.2822,
+        "context_precision": 0.25,
+        "context_recall": 0.3333,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty quy định trong nội quy: “Người lao động đi trễ 3 lần trong tháng sẽ bị trừ 50% tiền lương tháng đó”. Quy định này có hợp pháp không?",
+        "predicted_answer": "Quy định này không hợp pháp.\n\nGiải thích chi tiết: Theo Điều 102 của Bộ luật Lao động 2019, người sử dụng lao động chỉ được khấu trừ tiền lương của người lao động để bồi thường thiệt hại do làm hư hỏng dụng cụ, thiết bị, tài sản của người sử dụng lao động. Mức khấu trừ tiền lương hằng tháng không được quá 30% tiền lương thực trả hằng tháng của người lao động sau khi trích nộp các khoản bảo hiểm xã hội bắt buộc, bảo hiểm y tế, bảo hiểm thất nghiệp, thuế thu nhập cá nhân. Việc trừ 50% tiền lương tháng đó là vượt quá mức khấu trừ cho phép và không có căn cứ pháp lý.\n\nCăn cứ pháp lý: \n- Bộ luật Lao động 2019, Điều 102. Khấu trừ tiền lương.",
+        "token_f1": 0.2558,
+        "rouge_1": 0.2238,
+        "context_precision": 0.2,
+        "context_recall": 0.5,
+        "citation_precision": 0.25,
+        "citation_recall": 1.0,
+        "citation_f1": 0.4
+      },
+      {
+        "question": "Công ty yêu cầu người lao động ký cam kết “không được làm việc cho đối thủ cạnh tranh trong 2 năm sau khi nghỉ việc”, nếu vi phạm phải bồi thường 200 triệu đồng. Cam kết này có hiệu lực không?",
+        "predicted_answer": "Cam kết này có thể không có hiệu lực theo quy định của pháp luật.\n\nGiải thích chi tiết: Theo Bộ luật Lao động 2019, việc ký kết các thỏa thuận không được trái với quy định của pháp luật. Điều 23 của Bộ luật này quy định rằng người lao động có quyền tự do lựa chọn việc làm, và việc hạn chế quyền này phải được quy định rõ ràng và hợp lý. Một cam kết yêu cầu người lao động không làm việc cho đối thủ cạnh tranh trong thời gian dài (2 năm) có thể được coi là không hợp lý và vi phạm quyền tự do lao động của người lao động. Hơn nữa, mức bồi thường 200 triệu đồng cũng có thể bị coi là không hợp lý và không tương xứng với thiệt hại thực tế.\n\nCăn cứ pháp lý: \n- Bộ luật Lao động 2019, Điều 23 về quyền tự do lựa chọn việc làm.",
+        "token_f1": 0.344,
+        "rouge_1": 0.3102,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.3333,
+        "citation_recall": 1.0,
+        "citation_f1": 0.5
+      },
+      {
+        "question": "Công ty giao kết hợp đồng lao động với người 17 tuổi làm công việc văn phòng, nhưng không hỏi ý kiến cha mẹ. Hợp đồng này có hợp pháp không?",
+        "predicted_answer": "Hợp đồng lao động này không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 145 của Bộ luật Lao động 2019, khi sử dụng người chưa đủ 18 tuổi (bao gồm cả người 17 tuổi), người sử dụng lao động phải có sự đồng ý bằng văn bản của cha, mẹ hoặc người giám hộ của người lao động đó. Việc công ty không hỏi ý kiến cha mẹ của người 17 tuổi trước khi giao kết hợp đồng lao động là vi phạm quy định này, do đó hợp đồng lao động không có hiệu lực pháp lý.\n\nCăn cứ pháp lý:\n- Điều 145. Sử dụng người chưa đủ 15 tuổi làm việc, Bộ luật Lao động 2019.",
+        "token_f1": 0.4884,
+        "rouge_1": 0.4511,
+        "context_precision": 0.1409,
+        "context_recall": 0.5,
+        "citation_precision": 0.3333,
+        "citation_recall": 1.0,
+        "citation_f1": 0.5
+      },
+      {
+        "question": "Người lao động ký HĐLĐ xác định thời hạn 12 tháng. Đến tháng thứ 11, công ty thông báo chấm dứt ngay vì “thường xuyên không hoàn thành công việc” theo nội quy. Tuy nhiên công ty không có đánh giá định kỳ bằng văn bản trước đó. Việc chấm dứt này có hợp pháp không?",
+        "predicted_answer": "Việc chấm dứt hợp đồng lao động (HĐLĐ) trong trường hợp này không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 36 Bộ luật Lao động 2019, người sử dụng lao động có quyền đơn phương chấm dứt HĐLĐ trong trường hợp người lao động thường xuyên không hoàn thành công việc. Tuy nhiên, để thực hiện quyền này, người sử dụng lao động phải có đánh giá mức độ hoàn thành công việc của người lao động, được xác định theo tiêu chí đánh giá trong quy chế của người sử dụng lao động. Nếu công ty không có đánh giá định kỳ bằng văn bản trước đó, việc chấm dứt HĐLĐ sẽ không có cơ sở pháp lý và có thể bị coi là trái pháp luật.\n\nCăn cứ pháp lý:\n- Điều 36. Quyền đơn phương chấm dứt hợp đồng lao động của người sử dụng lao động (Bộ luật Lao động 2019).",
+        "token_f1": 0.5934,
+        "rouge_1": 0.6126,
+        "context_precision": 0.1667,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty ký HĐLĐ với người lao động, nhưng trong hợp đồng ghi “mức lương đã bao gồm tiền làm thêm giờ”. Sau đó công ty không trả thêm tiền khi người lao động làm thêm. Thỏa thuận này có hợp pháp không?",
+        "predicted_answer": "Thỏa thuận ghi \"mức lương đã bao gồm tiền làm thêm giờ\" trong hợp đồng lao động là không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 90 của Bộ luật Lao động 2019, tiền lương là số tiền mà người sử dụng lao động trả cho người lao động theo thỏa thuận để thực hiện công việc, bao gồm mức lương theo công việc hoặc chức danh, phụ cấp lương và các khoản bổ sung khác. Tuy nhiên, việc trả lương cho giờ làm thêm phải được thực hiện theo quy định tại Điều 55 của Bộ luật Lao động 2019, trong đó quy định rõ ràng về cách tính tiền lương làm thêm giờ. Cụ thể, tiền lương làm thêm giờ phải được tính theo công thức và mức tối thiểu là 150%, 200% hoặc 300% tùy thuộc vào thời gian làm thêm. Do đó, việc ghi trong hợp đồng rằng \"mức lương đã bao gồm tiền làm thêm giờ\" sẽ không đảm bảo quyền lợi hợp pháp của người lao động.\n\nCăn cứ pháp lý:\n- Điều 90. Tiền lương, Bộ luật Lao động 2019.\n- Điều 55. Tiền lương làm thêm giờ, Bộ luật Lao động 2019.",
+        "token_f1": 0.3915,
+        "rouge_1": 0.393,
+        "context_precision": 0.125,
+        "context_recall": 0.0,
+        "citation_precision": 0.1667,
+        "citation_recall": 0.5,
+        "citation_f1": 0.25
+      },
+      {
+        "question": "Công ty có 1 lao động nữ đang nuôi con dưới 12 tháng tuổi. Do nhu cầu sản xuất, công ty yêu cầu người lao động này làm thêm giờ vào buổi tối, trong nội quy công ty có quy định rằng rằng “trong những trường hợp đặc biệt mà công ty thấy cần thiết, người lao động vẫn phải làm thêm giờ”. Người lao động từ chối và bị kỷ luật. Việc kỷ luật này có hợp pháp không?",
+        "predicted_answer": "Việc kỷ luật lao động nữ đang nuôi con dưới 12 tháng tuổi vì từ chối làm thêm giờ là không hợp pháp.\n\nGiải thích chi tiết: Theo quy định tại Điều 80 Nghị định 145 năm 2020, lao động nữ trong thời gian nuôi con dưới 12 tháng tuổi có quyền được nghỉ mỗi ngày 60 phút trong thời gian làm việc để cho con bú, vắt, trữ sữa, nghỉ ngơi. Hơn nữa, việc yêu cầu lao động nữ làm thêm giờ vào buổi tối, đặc biệt là trong trường hợp nuôi con nhỏ, cần phải có sự đồng ý của người lao động. Nếu người lao động không đồng ý làm thêm giờ, họ không thể bị kỷ luật vì đây là quyền của họ.\n\nCăn cứ pháp lý:\n- Điều 80 Nghị định 145 năm 2020 quy định về quyền của lao động nữ trong thời gian nuôi con dưới 12 tháng tuổi.\n- Điều 59 Nghị định 145 năm 2020 quy định về sự đồng ý của người lao động khi làm thêm giờ.",
+        "token_f1": 0.4206,
+        "rouge_1": 0.4039,
+        "context_precision": 0.625,
+        "context_recall": 0.25,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      }
+    ]
+  }
+}

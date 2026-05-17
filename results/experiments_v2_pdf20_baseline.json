@@ -1,0 +1,727 @@
+{
+  "config": {
+    "chunking": "2-level (Điều→Khoản)",
+    "thresholds": {
+      "dieu": 800,
+      "min": 30
+    },
+    "total_chunks": 3091,
+    "legal_chunks": 2091,
+    "qa_chunks": 1000,
+    "level_distribution": {
+      "level_1": 554,
+      "level_2": 1539
+    },
+    "models": [
+      "Dense RAG",
+      "Hybrid (RRF)",
+      "Dense + Self-Reflection"
+    ],
+    "top_k": 15,
+    "num_questions": 20,
+    "test_file": "test_20_from_pdf.csv",
+    "context_metrics_option": "All methods",
+    "index_type": "legal + QA 1000",
+    "reranker": "none"
+  },
+  "aggregates": {
+    "Dense RAG": {
+      "num_questions": 20,
+      "token_f1_mean": 0.5407,
+      "rouge_1_mean": 0.554,
+      "context_precision_mean": 0.5673,
+      "context_recall_mean": 0.3483,
+      "citation_precision_macro": 0.6267,
+      "citation_recall_macro": 0.6333,
+      "citation_f1_macro": 0.596
+    },
+    "Hybrid (RRF)": {
+      "num_questions": 20,
+      "token_f1_mean": 0.5841,
+      "rouge_1_mean": 0.6032,
+      "context_precision_mean": 0.5998,
+      "context_recall_mean": 0.2867,
+      "citation_precision_macro": 0.6433,
+      "citation_recall_macro": 0.6583,
+      "citation_f1_macro": 0.621
+    },
+    "Dense + Self-Reflection": {
+      "num_questions": 20,
+      "token_f1_mean": 0.552,
+      "rouge_1_mean": 0.5655,
+      "context_precision_mean": 0.5699,
+      "context_recall_mean": 0.3983,
+      "citation_precision_macro": 0.6767,
+      "citation_recall_macro": 0.65,
+      "citation_f1_macro": 0.6326
+    }
+  },
+  "detailed_results": {
+    "Dense RAG": [
+      {
+        "question": "Thời giờ làm việc bình thường của người lao động tối đa là bao nhiêu giờ trong 01 ngày và 01 tuần?",
+        "predicted_answer": "Trả lời: Thời giờ làm việc bình thường của người lao động tối đa là 08 giờ trong 01 ngày và 48 giờ trong 01 tuần.\n\nGiải thích chi tiết: Theo quy định, thời giờ làm việc bình thường không được vượt quá 08 giờ trong một ngày. Tuy nhiên, nếu người sử dụng lao động áp dụng chế độ làm việc theo tuần, thì mỗi ngày làm việc có thể kéo dài tối đa 10 giờ, nhưng tổng thời gian làm việc trong tuần vẫn không được vượt quá 48 giờ. Nhà nước khuyến khích thực hiện tuần làm việc 40 giờ.\n\nCăn cứ pháp lý: Khoản 1 và Khoản 2 Điều 105 Bộ luật Lao động 2019.",
+        "token_f1": 0.4881,
+        "rouge_1": 0.4593,
+        "context_precision": 0.9667,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Người lao động làm việc từ bao nhiêu giờ trở lên trong một ngày thì được nghỉ giữa giờ? Thời gian nghỉ tối thiểu là bao lâu?",
+        "predicted_answer": "Trả lời: Người lao động làm việc từ 06 giờ trở lên trong một ngày thì được nghỉ giữa giờ. Thời gian nghỉ tối thiểu là 30 phút, và nếu làm việc ban đêm thì thời gian nghỉ tối thiểu là 45 phút.\n\nGiải thích chi tiết: Theo quy định, người lao động làm việc theo thời giờ làm việc từ 06 giờ trở lên trong một ngày sẽ được nghỉ giữa giờ ít nhất 30 phút liên tục. Trong trường hợp làm việc ban đêm, thời gian nghỉ giữa giờ sẽ là ít nhất 45 phút liên tục. Thời gian nghỉ này được tính vào giờ làm việc nếu người lao động làm việc theo ca liên tục từ 06 giờ trở lên.\n\nCăn cứ pháp lý: Khoản 1 Điều 109 Bộ luật Lao động 2019.",
+        "token_f1": 0.4607,
+        "rouge_1": 0.4722,
+        "context_precision": 0.8875,
+        "context_recall": 0.6667,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Người sử dụng lao động có quyền sắp xếp ngày nghỉ hằng tuần cho người lao động vào ngày nào? Quy định tối thiểu ra sao?",
+        "predicted_answer": "Người sử dụng lao động có quyền sắp xếp ngày nghỉ hằng tuần cho người lao động vào ngày Chủ nhật hoặc vào một ngày xác định khác trong tuần, nhưng phải ghi rõ trong nội quy lao động. Tối thiểu, người lao động được nghỉ ít nhất 24 giờ liên tục trong một tuần. \n\nCăn cứ pháp lý: Điều 111 Bộ luật Lao động 2019.",
+        "token_f1": 0.6623,
+        "rouge_1": 0.6613,
+        "context_precision": 1.0,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "citation_f1": 0.6667
+      },
+      {
+        "question": "Kỳ hạn trả lương cho người lao động hưởng lương theo sản phẩm, theo khoán được quy định như thế nào?",
+        "predicted_answer": "Người lao động hưởng lương theo sản phẩm hoặc khoán được trả lương theo thỏa thuận giữa hai bên. Nếu công việc phải làm trong nhiều tháng, người lao động có thể được tạm ứng tiền lương hằng tháng theo khối lượng công việc đã làm trong tháng.\n\nCăn cứ pháp lý: Khoản 3 Điều 97 Bộ luật Lao động 2019.",
+        "token_f1": 0.6565,
+        "rouge_1": 0.6667,
+        "context_precision": 0.7917,
+        "context_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Lao động nữ trong thời gian hành kinh được quyền gì theo quy định pháp luật?",
+        "predicted_answer": "Lao động nữ trong thời gian hành kinh được quyền nghỉ mỗi ngày 30 phút trong thời gian làm việc. Thời gian nghỉ này vẫn được hưởng đủ tiền lương theo hợp đồng lao động.\n\nCăn cứ pháp lý: Khoản 4 Điều 137 Bộ luật Lao động 2019.",
+        "token_f1": 0.4698,
+        "rouge_1": 0.5172,
+        "context_precision": 0.3263,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Người sử dụng lao động được sử dụng người lao động làm thêm giờ khi đáp ứng những yêu cầu gì?",
+        "predicted_answer": "Người sử dụng lao động được sử dụng người lao động làm thêm giờ khi đáp ứng đủ ba yêu cầu sau:\n\n1. Phải được sự đồng ý của người lao động.\n2. Bảo đảm số giờ làm thêm của người lao động không quá 50% số giờ làm việc bình thường trong 01 ngày; trường hợp áp dụng quy định thời giờ làm việc bình thường theo tuần thì tổng số giờ làm việc bình thường và số giờ làm thêm không quá 12 giờ trong 01 ngày; không quá 40 giờ trong 01 tháng.\n3. Bảo đảm số giờ làm thêm của người lao động không quá 200 giờ trong 01 năm, trừ trường hợp quy định tại khoản 3 Điều này.\n\nCăn cứ pháp lý: Khoản 2 Điều 107 Bộ luật Lao động 2019.",
+        "token_f1": 0.7699,
+        "rouge_1": 0.7667,
+        "context_precision": 0.8016,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Cách tính ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc được quy định như thế nào?",
+        "predicted_answer": "Cách tính ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc được quy định như sau: Cứ đủ 05 năm làm việc cho một người sử dụng lao động, số ngày nghỉ hằng năm của người lao động sẽ được tăng thêm 01 ngày. \n\nGiải thích chi tiết: Ví dụ, nếu người lao động làm việc bình thường có quyền nghỉ 12 ngày/năm, sau 5 năm làm việc sẽ được nghỉ 13 ngày, sau 10 năm sẽ được nghỉ 14 ngày, và cứ tiếp tục như vậy cho mỗi 5 năm tiếp theo.\n\nCăn cứ pháp lý: Điều 114 Bộ luật Lao động 2019.",
+        "token_f1": 0.4845,
+        "rouge_1": 0.5276,
+        "context_precision": 0.8833,
+        "context_recall": 0.8,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "citation_f1": 0.6667
+      },
+      {
+        "question": "Công ty TNHH có 12 người lao động thì có phải xây dựng và đăng ký nội quy lao động không?",
+        "predicted_answer": "Có, công ty TNHH có 12 người lao động phải xây dựng và đăng ký nội quy lao động. \n\nGiải thích chi tiết: Theo quy định, người sử dụng lao động sử dụng từ 10 người lao động trở lên phải ban hành nội quy lao động bằng văn bản và đăng ký tại cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh. Do đó, với 12 người lao động, công ty TNHH phải thực hiện việc này.\n\nCăn cứ pháp lý: Khoản 1 Điều 119 Bộ luật Lao động 2019.",
+        "token_f1": 0.5381,
+        "rouge_1": 0.5399,
+        "context_precision": 0.5814,
+        "context_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "citation_f1": 0.6667
+      },
+      {
+        "question": "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động khi người lao động tự ý bỏ việc trong trường hợp nào?",
+        "predicted_answer": "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động khi người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên.\n\nCăn cứ pháp lý: Điểm e Khoản 1 Điều 36 Bộ luật Lao động 2019.",
+        "token_f1": 0.7414,
+        "rouge_1": 0.7447,
+        "context_precision": 0.6429,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Khi người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động thì áp dụng hình thức kỷ luật như thế nào?",
+        "predicted_answer": "Trả lời: Khi người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động, chỉ áp dụng hình thức kỷ luật cao nhất tương ứng với hành vi vi phạm nặng nhất.\n\nGiải thích chi tiết: Điều này có nghĩa là trong trường hợp người lao động có nhiều hành vi vi phạm, người sử dụng lao động sẽ không xử lý kỷ luật cho từng hành vi một cách riêng biệt mà chỉ áp dụng hình thức kỷ luật nặng nhất mà người lao động đã vi phạm. Điều này nhằm đảm bảo tính công bằng và hợp lý trong việc xử lý kỷ luật lao động.\n\nCăn cứ pháp lý: Khoản 3 Điều 122 Bộ luật Lao động 2019.",
+        "token_f1": 0.5946,
+        "rouge_1": 0.6369,
+        "context_precision": 0.5571,
+        "context_recall": 0.0,
+        "citation_precision": 0.3333,
+        "citation_recall": 1.0,
+        "citation_f1": 0.5
+      },
+      {
+        "question": "Những trường hợp nào được coi là thay đổi cơ cấu, công nghệ theo Điều 42 Bộ luật Lao động? Khi thay đổi ảnh hưởng đến việc làm nhiều người lao động thì phải làm gì?",
+        "predicted_answer": "Trả lời ngắn gọn: Những trường hợp được coi là thay đổi cơ cấu, công nghệ theo Điều 42 Bộ luật Lao động bao gồm: (1) Thay đổi cơ cấu tổ chức, tổ chức lại lao động; (2) Thay đổi quy trình, công nghệ, máy móc, thiết bị sản xuất, kinh doanh; (3) Thay đổi sản phẩm hoặc cơ cấu sản phẩm. Khi thay đổi ảnh hưởng đến việc làm của nhiều người lao động, người sử dụng lao động phải thực hiện một số nghĩa vụ nhất định.\n\nGiải thích chi tiết: Theo quy định tại Điều 42 Bộ luật Lao động 2019, các trường hợp được coi là thay đổi cơ cấu, công nghệ bao gồm:\n1. Thay đổi cơ cấu tổ chức, tổ chức lại lao động.\n2. Thay đổi quy trình, công nghệ, máy móc, thiết bị sản xuất, kinh doanh gắn với ngành, nghề sản xuất, kinh doanh của người sử dụng lao động.\n3. Thay đổi sản phẩm hoặc cơ cấu sản phẩm.\n\nKhi thay đổi này ảnh hưởng đến việc làm của nhiều người lao động, người sử dụng lao động phải:\n1. Xây dựng và thực hiện phương án sử dụng lao động theo quy định tại Điều 44 của Bộ luật này.\n2. Ưu tiên đào tạo lại người lao động để tiếp tục sử dụng nếu có chỗ làm việc mới.\n3. Trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở (nơi có tổ chức này).\n4. Thông báo trước 30 ngày cho Ủy ban nhân dân cấp tỉnh và người lao động.\n\nCăn cứ pháp lý: \n- Khoản 1 Điều 42 Bộ luật Lao động 2019.\n- Khoản 3 Điều 42 Bộ luật Lao động 2019.",
+        "token_f1": 0.5459,
+        "rouge_1": 0.5588,
+        "context_precision": 0.8529,
+        "context_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.6667,
+        "citation_f1": 0.8
+      },
+      {
+        "question": "Thời giờ làm việc đối với lao động nữ mang thai làm nghề nặng nhọc, độc hại, nguy hiểm được quy định như thế nào?",
+        "predicted_answer": "Trả lời: Thời giờ làm việc đối với lao động nữ mang thai làm nghề nặng nhọc, độc hại, nguy hiểm được quy định là họ không được làm thêm giờ, không được làm việc ban đêm và có thể được giảm bớt 01 giờ làm việc hằng ngày.\n\nGiải thích chi tiết: Theo quy định, lao động nữ mang thai từ tháng thứ 07 (hoặc từ tháng thứ 06 nếu làm việc ở vùng cao, vùng sâu, vùng xa, biên giới, hải đảo) không được làm thêm giờ, làm việc ban đêm hoặc đi công tác xa. Ngoài ra, lao động nữ làm nghề nặng nhọc, độc hại, nguy hiểm có quyền được giảm bớt 01 giờ làm việc hằng ngày mà vẫn được hưởng đủ lương.\n\nCăn cứ pháp lý: \n- Điểm a Khoản 1 Điều 137 Bộ luật Lao động 2019\n- Khoản 2 Điều 137 Bộ luật Lao động 2019",
+        "token_f1": 0.3348,
+        "rouge_1": 0.3425,
+        "context_precision": 0.803,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Về chế độ BHXH, BHTN đối với người lao động trong thời gian thử việc: Nếu người sử dụng lao động không tham gia BHTN cho người lao động trong thời gian thử việc thì hậu quả pháp lý là gì?",
+        "predicted_answer": "Trả lời: Nếu người sử dụng lao động không tham gia bảo hiểm thất nghiệp (BHTN) cho người lao động trong thời gian thử việc, thì người lao động sẽ không được hưởng quyền lợi từ chế độ BHTN khi có đủ điều kiện. \n\nGiải thích chi tiết: Theo quy định, người lao động trong thời gian thử việc vẫn thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc, bao gồm cả bảo hiểm thất nghiệp. Nếu người sử dụng lao động không thực hiện nghĩa vụ tham gia BHTN, người lao động sẽ không có quyền lợi từ chế độ này khi họ chấm dứt hợp đồng lao động và đủ điều kiện hưởng BHTN.\n\nCăn cứ pháp lý: Điều 2 và Điều 3 Luật Bảo hiểm xã hội 2014 quy định về đối tượng tham gia bảo hiểm xã hội bắt buộc, trong đó có bảo hiểm thất nghiệp.",
+        "token_f1": 0.4118,
+        "rouge_1": 0.4146,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Khi Chính phủ điều chỉnh mức lương tối thiểu vùng mới thì doanh nghiệp phải làm gì?",
+        "predicted_answer": "Doanh nghiệp phải điều chỉnh mức lương trả cho người lao động theo mức lương tối thiểu vùng mới được Chính phủ công bố. Mức lương theo công việc hoặc chức danh trong hợp đồng lao động không được thấp hơn mức lương tối thiểu của vùng tương ứng với nơi người lao động làm việc.\n\nCăn cứ pháp lý: Điều 91 Bộ luật Lao động 2019.",
+        "token_f1": 0.6316,
+        "rouge_1": 0.6422,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Doanh nghiệp dưới 10 lao động không có nội quy lao động thì khi người lao động vi phạm có xử lý kỷ luật được không?",
+        "predicted_answer": "Doanh nghiệp dưới 10 lao động không bắt buộc phải ban hành nội quy lao động bằng văn bản. Tuy nhiên, khi người lao động vi phạm, doanh nghiệp vẫn có thể xử lý kỷ luật nhưng phải dựa trên thỏa thuận về kỷ luật lao động và trách nhiệm vật chất trong hợp đồng lao động.\n\nCăn cứ pháp lý: Khoản 1 Điều 69 Nghị định 145/2020/NĐ-CP.",
+        "token_f1": 0.4804,
+        "rouge_1": 0.5342,
+        "context_precision": 0.1944,
+        "context_recall": 0.5,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Trình tự, thủ tục xử lý kỷ luật lao động đối với người lao động gồm những bước nào?",
+        "predicted_answer": "Trả lời: Trình tự, thủ tục xử lý kỷ luật lao động đối với người lao động gồm các bước sau: (1) Lập biên bản vi phạm và thông báo đến tổ chức đại diện người lao động, người đại diện theo pháp luật của người chưa đủ 15 tuổi; (2) Thông báo trước ít nhất 05 ngày làm việc về nội dung, thời gian, địa điểm họp, họ tên người bị xử lý và hành vi vi phạm; (3) Tiến hành họp xử lý kỷ luật; (4) Ban hành quyết định xử lý kỷ luật trong thời hiệu quy định.\n\nCăn cứ pháp lý: Điều 70 Nghị định 145/2020/NĐ-CP.",
+        "token_f1": 0.6276,
+        "rouge_1": 0.6468,
+        "context_precision": 0.6103,
+        "context_recall": 1.0,
+        "citation_precision": 0.2,
+        "citation_recall": 0.5,
+        "citation_f1": 0.2857
+      },
+      {
+        "question": "Người lao động nghỉ không phép 05 ngày liên tiếp, công ty gọi điện và nhắn tin nhưng người lao động không lên. Công ty gửi thông báo bản scan qua Zalo cho người lao động có được không?",
+        "predicted_answer": "Trả lời: Công ty có thể gửi thông báo bản scan qua Zalo cho người lao động, nhưng cần đảm bảo rằng thông báo này được thực hiện theo quy định của pháp luật về thông báo chấm dứt hợp đồng lao động.\n\nGiải thích chi tiết: Theo quy định, khi người lao động tự ý bỏ việc không có lý do chính đáng từ 05 ngày làm việc liên tục, người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động. Tuy nhiên, việc thông báo về việc chấm dứt hợp đồng lao động cần phải được thực hiện một cách chính thức và rõ ràng. Gửi thông báo qua Zalo có thể được coi là một hình thức thông báo, nhưng cần phải đảm bảo rằng người lao động nhận được thông báo này và có thể chứng minh được việc đã nhận thông báo.\n\nCăn cứ pháp lý: Điểm e Khoản 1 Điều 36 và Khoản 4 Điều 125 Bộ luật Lao động 2019.",
+        "token_f1": 0.4459,
+        "rouge_1": 0.473,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "citation_f1": 0.6667
+      },
+      {
+        "question": "Công ty đặt trụ sở tại tỉnh A đã đăng ký nội quy lao động. Khi mở thêm chi nhánh ở tỉnh B thì có phải làm hồ sơ đăng ký nội quy lao động gửi lên cơ quan có thẩm quyền ở tỉnh B không?",
+        "predicted_answer": "Có. Khi công ty mở thêm chi nhánh ở tỉnh B, công ty phải gửi nội quy lao động đã được đăng ký tại tỉnh A đến cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh nơi đặt chi nhánh ở tỉnh B.\n\nCăn cứ pháp lý: Khoản 4 Điều 119 Bộ luật Lao động 2019.",
+        "token_f1": 0.6715,
+        "rouge_1": 0.6415,
+        "context_precision": 0.6968,
+        "context_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Người lao động mượn hồ sơ của người khác để giao kết hợp đồng lao động, nay muốn hưởng chế độ BHXH một lần nhưng bị trùng thời gian đóng. Pháp luật quy định xử lý như thế nào?",
+        "predicted_answer": "Thông tin không đủ để trả lời câu hỏi này. Cần thêm thông tin cụ thể về quy định xử lý trong trường hợp người lao động mượn hồ sơ của người khác để giao kết hợp đồng lao động và các quy định liên quan đến việc hưởng chế độ BHXH một lần.",
+        "token_f1": 0.2754,
+        "rouge_1": 0.2979,
+        "context_precision": 0.1111,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0.0
+      },
+      {
+        "question": "Công ty tính lương theo công thức: Lương thực nhận = (Lương cơ bản theo HĐLĐ / Số ngày công chuẩn trong tháng) × Số ngày công thực tế. Cách tính này có đúng quy định pháp luật không?",
+        "predicted_answer": "Cách tính lương mà công ty áp dụng là không đúng quy định pháp luật. \n\nTheo quy định, tiền lương ngày được xác định bằng tiền lương tháng chia cho số ngày làm việc bình thường trong tháng theo quy định của pháp luật mà doanh nghiệp lựa chọn. Do đó, công thức tính lương thực nhận cần phải dựa trên tiền lương tháng và số ngày làm việc bình thường trong tháng, không phải là số ngày công chuẩn.\n\nCăn cứ pháp lý: Điểm a3 Khoản 1 Điều 54 Nghị định 145/2020/NĐ-CP.",
+        "token_f1": 0.5222,
+        "rouge_1": 0.5352,
+        "context_precision": 0.6389,
+        "context_recall": 0.0,
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "citation_f1": 0.6667
+      }
+    ],
+    "Hybrid (RRF)": [
+      {
+        "question": "Thời giờ làm việc bình thường của người lao động tối đa là bao nhiêu giờ trong 01 ngày và 01 tuần?",
+        "predicted_answer": "Trả lời: Thời giờ làm việc bình thường tối đa của người lao động là không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần.\n\nGiải thích chi tiết: Theo quy định, người sử dụng lao động có thể quy định thời giờ làm việc theo ngày hoặc theo tuần, nhưng phải thông báo cho người lao động biết. Nếu áp dụng chế độ làm việc theo tuần, thời giờ làm việc bình thường không quá 10 giờ trong 01 ngày nhưng tổng số giờ trong 01 tuần vẫn không được vượt quá 48 giờ.\n\nCăn cứ pháp lý: Khoản 1 và Khoản 2 Điều 105 Bộ luật Lao động 2019.",
+        "token_f1": 0.5576,
+        "rouge_1": 0.5512,
+        "context_precision": 0.8639,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Người lao động làm việc từ bao nhiêu giờ trở lên trong một ngày thì được nghỉ giữa giờ? Thời gian nghỉ tối thiểu là bao lâu?",
+        "predicted_answer": "Người lao động làm việc từ 06 giờ trở lên trong một ngày thì được nghỉ giữa giờ. Thời gian nghỉ tối thiểu là 30 phút liên tục, và nếu làm việc ban đêm thì thời gian nghỉ tối thiểu là 45 phút liên tục.\n\nCăn cứ pháp lý: Khoản 1 Điều 109 Bộ luật Lao động 2019.",
+        "token_f1": 0.6465,
+        "rouge_1": 0.642,
+        "context_precision": 1.0,
+        "context_recall": 0.6667,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Người sử dụng lao động có quyền sắp xếp ngày nghỉ hằng tuần cho người lao động vào ngày nào? Quy định tối thiểu ra sao?",
+        "predicted_answer": "Người sử dụng lao động có quyền sắp xếp ngày nghỉ hằng tuần cho người lao động vào ngày Chủ nhật hoặc vào một ngày cố định khác trong tuần. Tuy nhiên, việc sắp xếp này phải được ghi vào nội quy lao động.\n\nTheo quy định, người lao động được nghỉ ít nhất 01 ngày (24 giờ liên tục) trong một tuần. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần, người sử dụng lao động phải bảo đảm cho người lao động được nghỉ tính bình quân ít nhất 04 ngày trong một tháng.\n\nCăn cứ pháp lý: Điều 111 Bộ luật Lao động 2019.",
+        "token_f1": 0.8081,
+        "rouge_1": 0.8447,
+        "context_precision": 0.8875,
+        "context_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "citation_f1": 0.6667
+      },
+      {
+        "question": "Kỳ hạn trả lương cho người lao động hưởng lương theo sản phẩm, theo khoán được quy định như thế nào?",
+        "predicted_answer": "Kỳ hạn trả lương cho người lao động hưởng lương theo sản phẩm, theo khoán được quy định là theo thỏa thuận của hai bên. Nếu công việc phải làm trong nhiều tháng, người lao động sẽ được tạm ứng tiền lương hằng tháng theo khối lượng công việc đã làm trong tháng đó.\n\nCăn cứ pháp lý: Khoản 3 Điều 97 Bộ luật Lao động 2019.",
+        "token_f1": 0.6569,
+        "rouge_1": 0.6535,
+        "context_precision": 0.5317,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Lao động nữ trong thời gian hành kinh được quyền gì theo quy định pháp luật?",
+        "predicted_answer": "Lao động nữ trong thời gian hành kinh được quyền nghỉ mỗi ngày 30 phút trong thời gian làm việc và thời gian nghỉ này vẫn được hưởng đủ tiền lương theo hợp đồng lao động.\n\nCăn cứ pháp lý: Khoản 4 Điều 137 Bộ luật Lao động 2019.",
+        "token_f1": 0.48,
+        "rouge_1": 0.5172,
+        "context_precision": 0.6464,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Người sử dụng lao động được sử dụng người lao động làm thêm giờ khi đáp ứng những yêu cầu gì?",
+        "predicted_answer": "Người sử dụng lao động được sử dụng người lao động làm thêm giờ khi đáp ứng đủ ba yêu cầu sau:\n\n1. Phải được sự đồng ý của người lao động.\n2. Bảo đảm số giờ làm thêm của người lao động không quá 50% số giờ làm việc bình thường trong 01 ngày; nếu tính theo tuần thì tổng số giờ làm việc bình thường và số giờ làm thêm không quá 12 giờ trong 01 ngày và không quá 40 giờ trong 01 tháng.\n3. Bảo đảm số giờ làm thêm của người lao động không quá 200 giờ trong 01 năm, trừ trường hợp quy định tại khoản 3 Điều 107.\n\nCăn cứ pháp lý: Khoản 2 Điều 107 Bộ luật Lao động 2019.",
+        "token_f1": 0.8018,
+        "rouge_1": 0.8118,
+        "context_precision": 0.7412,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Cách tính ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc được quy định như thế nào?",
+        "predicted_answer": "Cách tính ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc được quy định như sau: Cứ đủ 05 năm làm việc cho một người sử dụng lao động, số ngày nghỉ hằng năm của người lao động sẽ được tăng thêm 01 ngày. \n\nGiải thích chi tiết: Điều này có nghĩa là nếu một người lao động làm việc liên tục cho một người sử dụng lao động trong 5 năm, họ sẽ có thêm 1 ngày nghỉ hằng năm so với số ngày nghỉ quy định ban đầu. Ví dụ, nếu người lao động có 12 ngày nghỉ hằng năm, sau 5 năm sẽ có 13 ngày, sau 10 năm sẽ có 14 ngày, và cứ tiếp tục như vậy.\n\nCăn cứ pháp lý: Điều 114 Bộ luật Lao động 2019.",
+        "token_f1": 0.4144,
+        "rouge_1": 0.453,
+        "context_precision": 0.9667,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty TNHH có 12 người lao động thì có phải xây dựng và đăng ký nội quy lao động không?",
+        "predicted_answer": "Trả lời: Có, công ty TNHH có 12 người lao động phải xây dựng và đăng ký nội quy lao động.\n\nGiải thích chi tiết: Theo quy định, người sử dụng lao động sử dụng từ 10 người lao động trở lên phải ban hành nội quy lao động bằng văn bản và đăng ký nội quy lao động tại cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh nơi người sử dụng lao động đăng ký kinh doanh.\n\nCăn cứ pháp lý: Khoản 1 Điều 119 Bộ luật Lao động 2019.",
+        "token_f1": 0.5455,
+        "rouge_1": 0.5562,
+        "context_precision": 0.4633,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "citation_f1": 0.6667
+      },
+      {
+        "question": "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động khi người lao động tự ý bỏ việc trong trường hợp nào?",
+        "predicted_answer": "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động khi người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên. \n\nCăn cứ pháp lý: Điểm e Khoản 1 Điều 36 Bộ luật Lao động 2019.",
+        "token_f1": 0.7414,
+        "rouge_1": 0.7447,
+        "context_precision": 0.561,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Khi người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động thì áp dụng hình thức kỷ luật như thế nào?",
+        "predicted_answer": "Trả lời: Khi người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động, chỉ áp dụng hình thức kỷ luật cao nhất tương ứng với hành vi vi phạm nặng nhất.\n\nGiải thích chi tiết: Điều này có nghĩa là trong trường hợp người lao động có nhiều hành vi vi phạm, người sử dụng lao động sẽ không được áp dụng nhiều hình thức kỷ luật cho từng hành vi mà chỉ áp dụng hình thức kỷ luật nặng nhất. Điều này nhằm đảm bảo tính công bằng và hợp lý trong việc xử lý kỷ luật lao động.\n\nCăn cứ pháp lý: Khoản 3 Điều 122 Bộ luật Lao động 2019.",
+        "token_f1": 0.618,
+        "rouge_1": 0.6579,
+        "context_precision": 0.5833,
+        "context_recall": 1.0,
+        "citation_precision": 0.3333,
+        "citation_recall": 1.0,
+        "citation_f1": 0.5
+      },
+      {
+        "question": "Những trường hợp nào được coi là thay đổi cơ cấu, công nghệ theo Điều 42 Bộ luật Lao động? Khi thay đổi ảnh hưởng đến việc làm nhiều người lao động thì phải làm gì?",
+        "predicted_answer": "Những trường hợp được coi là thay đổi cơ cấu, công nghệ theo Điều 42 Bộ luật Lao động bao gồm:\n\n1. Thay đổi cơ cấu tổ chức, tổ chức lại lao động.\n2. Thay đổi quy trình, công nghệ, máy móc, thiết bị sản xuất, kinh doanh gắn với ngành, nghề sản xuất, kinh doanh của người sử dụng lao động.\n3. Thay đổi sản phẩm hoặc cơ cấu sản phẩm.\n\nKhi thay đổi cơ cấu, công nghệ ảnh hưởng đến việc làm của nhiều người lao động, người sử dụng lao động phải thực hiện các bước sau:\n\n1. Xây dựng và thực hiện phương án sử dụng lao động theo quy định tại Điều 44 của Bộ luật này.\n2. Ưu tiên đào tạo lại người lao động để tiếp tục sử dụng nếu có chỗ làm việc mới.\n3. Trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở (nơi có tổ chức này).\n4. Thông báo trước 30 ngày cho Ủy ban nhân dân cấp tỉnh và người lao động.\n\nCăn cứ pháp lý: Khoản 1 và Khoản 3 Điều 42 Bộ luật Lao động 2019.",
+        "token_f1": 0.6583,
+        "rouge_1": 0.6899,
+        "context_precision": 0.8558,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.6667,
+        "citation_f1": 0.8
+      },
+      {
+        "question": "Thời giờ làm việc đối với lao động nữ mang thai làm nghề nặng nhọc, độc hại, nguy hiểm được quy định như thế nào?",
+        "predicted_answer": "Thời giờ làm việc đối với lao động nữ mang thai làm nghề nặng nhọc, độc hại, nguy hiểm được quy định như sau: Lao động nữ mang thai làm nghề, công việc nặng nhọc, độc hại, nguy hiểm có quyền được giảm bớt 01 giờ làm việc hằng ngày mà vẫn hưởng đủ lương. Điều này áp dụng cho đến hết thời gian nuôi con dưới 12 tháng tuổi.\n\nCăn cứ pháp lý: Khoản 2 Điều 137 Bộ luật Lao động 2019.",
+        "token_f1": 0.5658,
+        "rouge_1": 0.5937,
+        "context_precision": 0.8234,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Về chế độ BHXH, BHTN đối với người lao động trong thời gian thử việc: Nếu người sử dụng lao động không tham gia BHTN cho người lao động trong thời gian thử việc thì hậu quả pháp lý là gì?",
+        "predicted_answer": "Trả lời: Nếu người sử dụng lao động không tham gia bảo hiểm thất nghiệp (BHTN) cho người lao động trong thời gian thử việc, thì người lao động sẽ không được hưởng quyền lợi từ chế độ bảo hiểm thất nghiệp khi có đủ điều kiện. \n\nGiải thích chi tiết: Theo quy định, người lao động thử việc theo hợp đồng thử việc riêng thì không thuộc đối tượng tham gia bảo hiểm xã hội, bao gồm cả bảo hiểm thất nghiệp. Nếu người sử dụng lao động không tham gia BHTN cho người lao động trong thời gian thử việc, người lao động sẽ không có quyền lợi gì từ chế độ này, và khi chấm dứt hợp đồng lao động, họ sẽ không được nhận trợ cấp thất nghiệp nếu không có đủ điều kiện.\n\nCăn cứ pháp lý: Khoản 2 Điều 31 Luật Việc làm 2025; Điều 24 Bộ luật Lao động 2019.",
+        "token_f1": 0.4519,
+        "rouge_1": 0.4634,
+        "context_precision": 0.2,
+        "context_recall": 0.5,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Khi Chính phủ điều chỉnh mức lương tối thiểu vùng mới thì doanh nghiệp phải làm gì?",
+        "predicted_answer": "Doanh nghiệp phải điều chỉnh mức lương của người lao động theo mức lương tối thiểu vùng mới được Chính phủ công bố. Cụ thể, mức lương theo công việc hoặc chức danh trong hợp đồng lao động không được thấp hơn mức lương tối thiểu của vùng tương ứng với nơi người lao động làm việc.\n\nCăn cứ pháp lý: Điều 91 Bộ luật Lao động 2019.",
+        "token_f1": 0.6119,
+        "rouge_1": 0.6364,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Doanh nghiệp dưới 10 lao động không có nội quy lao động thì khi người lao động vi phạm có xử lý kỷ luật được không?",
+        "predicted_answer": "Trả lời: Có, doanh nghiệp dưới 10 lao động vẫn có thể xử lý kỷ luật lao động khi người lao động vi phạm, nhưng phải dựa trên thỏa thuận trong hợp đồng lao động.\n\nGiải thích chi tiết: Mặc dù doanh nghiệp dưới 10 lao động không bắt buộc phải ban hành nội quy lao động bằng văn bản, nhưng họ vẫn phải thỏa thuận nội dung về kỷ luật lao động và trách nhiệm vật chất trong hợp đồng lao động. Do đó, nếu có vi phạm, người sử dụng lao động có quyền xử lý kỷ luật dựa trên các quy định đã thỏa thuận trong hợp đồng.\n\nCăn cứ pháp lý: Khoản 1 Điều 69 Nghị định 145/2020/NĐ-CP và Khoản 1 Điều 118 Bộ luật Lao động 2019.",
+        "token_f1": 0.4938,
+        "rouge_1": 0.5128,
+        "context_precision": 0.5613,
+        "context_recall": 0.5,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Trình tự, thủ tục xử lý kỷ luật lao động đối với người lao động gồm những bước nào?",
+        "predicted_answer": "Trả lời: Trình tự, thủ tục xử lý kỷ luật lao động đối với người lao động gồm các bước sau:\n\n1. Lập biên bản vi phạm và thông báo đến tổ chức đại diện người lao động, người đại diện theo pháp luật của người chưa đủ 15 tuổi.\n2. Thông báo trước ít nhất 05 ngày làm việc về nội dung, thời gian, địa điểm họp, họ tên người bị xử lý và hành vi vi phạm.\n3. Tiến hành họp xử lý kỷ luật.\n4. Ban hành quyết định xử lý kỷ luật trong thời hiệu quy định.\n\nCăn cứ pháp lý: Điều 70 Nghị định 145/2020/NĐ-CP.",
+        "token_f1": 0.6276,
+        "rouge_1": 0.6468,
+        "context_precision": 0.8825,
+        "context_recall": 0.0,
+        "citation_precision": 0.2,
+        "citation_recall": 0.5,
+        "citation_f1": 0.2857
+      },
+      {
+        "question": "Người lao động nghỉ không phép 05 ngày liên tiếp, công ty gọi điện và nhắn tin nhưng người lao động không lên. Công ty gửi thông báo bản scan qua Zalo cho người lao động có được không?",
+        "predicted_answer": "Trả lời: Không, công ty không thể chỉ gửi thông báo qua Zalo mà cần thực hiện theo quy định về thông báo bằng văn bản chính thức.\n\nGiải thích chi tiết: Theo quy định tại Khoản 1 Điều 36 Bộ luật Lao động 2019, người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động nếu người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên. Tuy nhiên, việc thông báo về việc chấm dứt hợp đồng lao động cần phải được thực hiện bằng văn bản chính thức, không chỉ qua các phương tiện điện tử như Zalo.\n\nCăn cứ pháp lý: Khoản 1 Điều 36 và Khoản 3 Điều 36 Bộ luật Lao động 2019.",
+        "token_f1": 0.4769,
+        "rouge_1": 0.4977,
+        "context_precision": 0.0,
+        "context_recall": 0.4,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty đặt trụ sở tại tỉnh A đã đăng ký nội quy lao động. Khi mở thêm chi nhánh ở tỉnh B thì có phải làm hồ sơ đăng ký nội quy lao động gửi lên cơ quan có thẩm quyền ở tỉnh B không?",
+        "predicted_answer": "Có, công ty phải gửi hồ sơ đăng ký nội quy lao động đến cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh nơi đặt chi nhánh ở tỉnh B.\n\nGiải thích chi tiết: Theo quy định, nếu người sử dụng lao động có các chi nhánh, đơn vị, cơ sở sản xuất, kinh doanh đặt ở nhiều địa bàn khác nhau thì phải gửi nội quy lao động đã được đăng ký đến cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh nơi đặt chi nhánh, đơn vị, cơ sở sản xuất, kinh doanh.\n\nCăn cứ pháp lý: Khoản 4 Điều 119 Bộ luật Lao động 2019.",
+        "token_f1": 0.6804,
+        "rouge_1": 0.6792,
+        "context_precision": 0.9167,
+        "context_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Người lao động mượn hồ sơ của người khác để giao kết hợp đồng lao động, nay muốn hưởng chế độ BHXH một lần nhưng bị trùng thời gian đóng. Pháp luật quy định xử lý như thế nào?",
+        "predicted_answer": "Trả lời: Theo quy định, người lao động không được phép mượn hồ sơ của người khác để giao kết hợp đồng lao động. Nếu người lao động đã giao kết hợp đồng lao động bằng hồ sơ không hợp pháp và muốn hưởng chế độ bảo hiểm xã hội một lần nhưng bị trùng thời gian đóng, thì thời gian đóng bảo hiểm xã hội sẽ không được công nhận cho việc hưởng chế độ này.\n\nGiải thích chi tiết: Việc mượn hồ sơ để giao kết hợp đồng lao động có thể dẫn đến việc hợp đồng lao động bị coi là vô hiệu. Khi hợp đồng lao động bị tuyên bố vô hiệu, người lao động sẽ không được hưởng các quyền lợi liên quan đến bảo hiểm xã hội, bao gồm cả chế độ bảo hiểm xã hội một lần. Thời gian đóng bảo hiểm xã hội sẽ không được tính cho người lao động trong trường hợp này.\n\nCăn cứ pháp lý: Khoản 3 Điều 11 Nghị định 145/2020/NĐ-CP quy định về quyền lợi của người lao động khi hợp đồng lao động bị tuyên bố vô hiệu.",
+        "token_f1": 0.3689,
+        "rouge_1": 0.4206,
+        "context_precision": 0.0667,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Công ty tính lương theo công thức: Lương thực nhận = (Lương cơ bản theo HĐLĐ / Số ngày công chuẩn trong tháng) × Số ngày công thực tế. Cách tính này có đúng quy định pháp luật không?",
+        "predicted_answer": "Cách tính lương mà công ty áp dụng không hoàn toàn đúng theo quy định pháp luật. Theo quy định, tiền lương ngày được xác định bằng tiền lương tháng chia cho số ngày làm việc bình thường trong tháng theo quy định của pháp luật mà doanh nghiệp lựa chọn. \n\nCụ thể, nếu hợp đồng lao động thỏa thuận tiền lương theo tháng, thì tiền lương ngày được xác định như sau:\n- Tiền lương ngày = Tiền lương tháng / Số ngày làm việc bình thường trong tháng.\n\nCách tính của công ty có thể dẫn đến việc lương thực nhận không phản ánh đúng mức lương theo hợp đồng lao động, vì nó không tính đến số ngày làm việc bình thường mà pháp luật quy định.\n\nCăn cứ pháp lý: Điểm a3 Khoản 1 Điều 54 Nghị định 145/2020/NĐ-CP.",
+        "token_f1": 0.4758,
+        "rouge_1": 0.4918,
+        "context_precision": 0.4444,
+        "context_recall": 0.6667,
+        "citation_precision": 0.3333,
+        "citation_recall": 1.0,
+        "citation_f1": 0.5
+      }
+    ],
+    "Dense + Self-Reflection": [
+      {
+        "question": "Thời giờ làm việc bình thường của người lao động tối đa là bao nhiêu giờ trong 01 ngày và 01 tuần?",
+        "predicted_answer": "Trả lời: Thời giờ làm việc bình thường của người lao động tối đa là 08 giờ trong 01 ngày và 48 giờ trong 01 tuần.\n\nGiải thích chi tiết: Theo quy định, thời giờ làm việc bình thường không được vượt quá 08 giờ trong một ngày. Nếu người sử dụng lao động áp dụng chế độ làm việc theo tuần, mỗi ngày làm việc có thể kéo dài tối đa 10 giờ, nhưng tổng thời gian làm việc trong tuần vẫn không được vượt quá 48 giờ. Nhà nước khuyến khích thực hiện tuần làm việc 40 giờ.\n\nCăn cứ pháp lý: Khoản 1 và Khoản 2 Điều 105 Bộ luật Lao động 2019.",
+        "token_f1": 0.4848,
+        "rouge_1": 0.4662,
+        "context_precision": 0.9667,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Người lao động làm việc từ bao nhiêu giờ trở lên trong một ngày thì được nghỉ giữa giờ? Thời gian nghỉ tối thiểu là bao lâu?",
+        "predicted_answer": "Trả lời: Người lao động làm việc từ 06 giờ trở lên trong một ngày thì được nghỉ giữa giờ. Thời gian nghỉ tối thiểu là 30 phút, và nếu làm việc ban đêm thì thời gian nghỉ tối thiểu là 45 phút.\n\nGiải thích chi tiết: Theo quy định, người lao động làm việc theo thời giờ làm việc từ 06 giờ trở lên trong một ngày sẽ được nghỉ giữa giờ ít nhất 30 phút liên tục. Trong trường hợp làm việc vào ban đêm, thời gian nghỉ giữa giờ sẽ là ít nhất 45 phút liên tục. Thời gian nghỉ này được tính vào giờ làm việc nếu người lao động làm việc theo ca liên tục từ 06 giờ trở lên.\n\nCăn cứ pháp lý: Khoản 1 Điều 109 Bộ luật Lao động 2019.",
+        "token_f1": 0.4581,
+        "rouge_1": 0.4722,
+        "context_precision": 0.8875,
+        "context_recall": 0.6667,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Người sử dụng lao động có quyền sắp xếp ngày nghỉ hằng tuần cho người lao động vào ngày nào? Quy định tối thiểu ra sao?",
+        "predicted_answer": "Người sử dụng lao động có quyền sắp xếp ngày nghỉ hằng tuần cho người lao động vào ngày Chủ nhật hoặc một ngày xác định khác trong tuần, nhưng phải ghi rõ trong nội quy lao động. Tối thiểu, người lao động được nghỉ ít nhất 24 giờ liên tục trong một tuần. \n\nCăn cứ pháp lý: Điều 111 Bộ luật Lao động 2019.",
+        "token_f1": 0.6533,
+        "rouge_1": 0.6613,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "citation_f1": 0.6667
+      },
+      {
+        "question": "Kỳ hạn trả lương cho người lao động hưởng lương theo sản phẩm, theo khoán được quy định như thế nào?",
+        "predicted_answer": "Người lao động hưởng lương theo sản phẩm hoặc khoán được trả lương theo thỏa thuận của hai bên. Nếu công việc phải làm trong nhiều tháng, thì hằng tháng người lao động được tạm ứng tiền lương theo khối lượng công việc đã làm trong tháng.\n\nCăn cứ pháp lý: Khoản 3 Điều 97 Bộ luật Lao động 2019.",
+        "token_f1": 0.6769,
+        "rouge_1": 0.6598,
+        "context_precision": 0.7917,
+        "context_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Lao động nữ trong thời gian hành kinh được quyền gì theo quy định pháp luật?",
+        "predicted_answer": "Lao động nữ trong thời gian hành kinh được quyền nghỉ mỗi ngày 30 phút trong thời gian làm việc. Thời gian nghỉ này vẫn được hưởng đủ tiền lương theo hợp đồng lao động.\n\nCăn cứ pháp lý: Khoản 4 Điều 137 Bộ luật Lao động 2019.",
+        "token_f1": 0.4698,
+        "rouge_1": 0.5172,
+        "context_precision": 0.3263,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Người sử dụng lao động được sử dụng người lao động làm thêm giờ khi đáp ứng những yêu cầu gì?",
+        "predicted_answer": "Người sử dụng lao động được sử dụng người lao động làm thêm giờ khi đáp ứng đủ ba yêu cầu sau:\n\n1. Phải được sự đồng ý của người lao động.\n2. Bảo đảm số giờ làm thêm của người lao động không quá 50% số giờ làm việc bình thường trong 01 ngày; trường hợp áp dụng quy định thời giờ làm việc bình thường theo tuần thì tổng số giờ làm việc bình thường và số giờ làm thêm không quá 12 giờ trong 01 ngày; không quá 40 giờ trong 01 tháng.\n3. Bảo đảm số giờ làm thêm của người lao động không quá 200 giờ trong 01 năm, trừ trường hợp quy định tại khoản 3 Điều này.\n\nCăn cứ pháp lý: Khoản 2 Điều 107 Bộ luật Lao động 2019.",
+        "token_f1": 0.7699,
+        "rouge_1": 0.7667,
+        "context_precision": 0.8016,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Cách tính ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc được quy định như thế nào?",
+        "predicted_answer": "Cách tính ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc được quy định như sau: Cứ đủ 05 năm làm việc cho một người sử dụng lao động, số ngày nghỉ hằng năm của người lao động sẽ được tăng thêm 01 ngày. \n\nGiải thích chi tiết: Ví dụ, nếu người lao động làm việc bình thường có quyền nghỉ 12 ngày/năm, sau 5 năm làm việc sẽ được nghỉ 13 ngày, sau 10 năm sẽ được nghỉ 14 ngày, và cứ tiếp tục như vậy cho mỗi 5 năm tiếp theo.\n\nCăn cứ pháp lý: Điều 114 Bộ luật Lao động 2019.",
+        "token_f1": 0.4845,
+        "rouge_1": 0.5276,
+        "context_precision": 0.8833,
+        "context_recall": 0.8,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "citation_f1": 0.6667
+      },
+      {
+        "question": "Công ty TNHH có 12 người lao động thì có phải xây dựng và đăng ký nội quy lao động không?",
+        "predicted_answer": "Có, công ty TNHH có 12 người lao động phải xây dựng và đăng ký nội quy lao động. \n\nGiải thích chi tiết: Theo quy định, người sử dụng lao động sử dụng từ 10 người lao động trở lên phải ban hành nội quy lao động bằng văn bản và đăng ký tại cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh nơi công ty đăng ký kinh doanh.\n\nCăn cứ pháp lý: Khoản 1 Điều 119 Bộ luật Lao động 2019.",
+        "token_f1": 0.5714,
+        "rouge_1": 0.5875,
+        "context_precision": 0.5814,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.5,
+        "citation_f1": 0.6667
+      },
+      {
+        "question": "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động khi người lao động tự ý bỏ việc trong trường hợp nào?",
+        "predicted_answer": "Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động khi người lao động tự ý bỏ việc mà không có lý do chính đáng từ 05 ngày làm việc liên tục trở lên.\n\nCăn cứ pháp lý: Điểm e Khoản 1 Điều 36 Bộ luật Lao động 2019.",
+        "token_f1": 0.7414,
+        "rouge_1": 0.7447,
+        "context_precision": 0.6429,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Khi người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động thì áp dụng hình thức kỷ luật như thế nào?",
+        "predicted_answer": "Trả lời: Khi người lao động đồng thời có nhiều hành vi vi phạm kỷ luật lao động, chỉ áp dụng hình thức kỷ luật cao nhất tương ứng với hành vi vi phạm nặng nhất.\n\nGiải thích chi tiết: Điều này có nghĩa là trong trường hợp người lao động có nhiều hành vi vi phạm, người sử dụng lao động sẽ không xử lý kỷ luật cho từng hành vi mà chỉ áp dụng hình thức kỷ luật nặng nhất mà người lao động đã vi phạm. Điều này nhằm đảm bảo tính công bằng và hợp lý trong việc xử lý kỷ luật lao động.\n\nCăn cứ pháp lý: Khoản 3 Điều 122 Bộ luật Lao động 2019.",
+        "token_f1": 0.5967,
+        "rouge_1": 0.6494,
+        "context_precision": 0.6095,
+        "context_recall": 1.0,
+        "citation_precision": 0.3333,
+        "citation_recall": 1.0,
+        "citation_f1": 0.5
+      },
+      {
+        "question": "Những trường hợp nào được coi là thay đổi cơ cấu, công nghệ theo Điều 42 Bộ luật Lao động? Khi thay đổi ảnh hưởng đến việc làm nhiều người lao động thì phải làm gì?",
+        "predicted_answer": "Trả lời ngắn gọn: Những trường hợp được coi là thay đổi cơ cấu, công nghệ theo Điều 42 Bộ luật Lao động bao gồm: (1) Thay đổi cơ cấu tổ chức, tổ chức lại lao động; (2) Thay đổi quy trình, công nghệ, máy móc, thiết bị sản xuất, kinh doanh; (3) Thay đổi sản phẩm hoặc cơ cấu sản phẩm. Khi thay đổi ảnh hưởng đến việc làm của nhiều người lao động, người sử dụng lao động phải thực hiện một số nghĩa vụ nhất định.\n\nGiải thích chi tiết: Theo quy định tại Điều 42 Bộ luật Lao động 2019, các trường hợp được coi là thay đổi cơ cấu, công nghệ bao gồm:\n1. Thay đổi cơ cấu tổ chức, tổ chức lại lao động.\n2. Thay đổi quy trình, công nghệ, máy móc, thiết bị sản xuất, kinh doanh gắn với ngành, nghề sản xuất, kinh doanh của người sử dụng lao động.\n3. Thay đổi sản phẩm hoặc cơ cấu sản phẩm.\n\nKhi thay đổi này ảnh hưởng đến việc làm của nhiều người lao động, người sử dụng lao động phải:\n1. Xây dựng và thực hiện phương án sử dụng lao động theo quy định tại Điều 44 của Bộ luật này.\n2. Ưu tiên đào tạo lại người lao động để tiếp tục sử dụng nếu có chỗ làm việc mới.\n3. Trao đổi ý kiến với tổ chức đại diện người lao động tại cơ sở (nơi có tổ chức này).\n4. Thông báo trước 30 ngày cho Ủy ban nhân dân cấp tỉnh và người lao động.\n\nCăn cứ pháp lý: \n- Khoản 1 Điều 42 Bộ luật Lao động 2019.\n- Khoản 3 Điều 42 Bộ luật Lao động 2019.",
+        "token_f1": 0.5459,
+        "rouge_1": 0.5588,
+        "context_precision": 0.8529,
+        "context_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.6667,
+        "citation_f1": 0.8
+      },
+      {
+        "question": "Thời giờ làm việc đối với lao động nữ mang thai làm nghề nặng nhọc, độc hại, nguy hiểm được quy định như thế nào?",
+        "predicted_answer": "Trả lời: Thời giờ làm việc đối với lao động nữ mang thai làm nghề nặng nhọc, độc hại, nguy hiểm được quy định là không được làm thêm giờ, không được làm việc ban đêm và có thể được giảm bớt 01 giờ làm việc hằng ngày.\n\nGiải thích chi tiết: Theo quy định, lao động nữ mang thai từ tháng thứ 07 (hoặc từ tháng thứ 06 nếu làm việc ở vùng cao, vùng sâu, vùng xa, biên giới, hải đảo) không được phép làm thêm giờ và làm việc ban đêm. Ngoài ra, lao động nữ làm nghề nặng nhọc, độc hại, nguy hiểm có quyền được giảm bớt 01 giờ làm việc hằng ngày mà vẫn được hưởng đủ lương.\n\nCăn cứ pháp lý: \n- Điểm a Khoản 1 Điều 137 Bộ luật Lao động 2019: \"Người sử dụng lao động không được sử dụng lao động nữ làm việc ban đêm, làm thêm giờ và đi công tác xa khi mang thai từ tháng thứ 07...\"\n- Khoản 2 Điều 137 Bộ luật Lao động 2019: \"Lao động nữ làm nghề, công việc nặng nhọc, độc hại... khi mang thai... thì được người sử dụng lao động chuyển sang làm công việc nhẹ hơn, an toàn hơn hoặc giảm bớt 01 giờ làm việc hằng ngày mà không bị cắt giảm tiền lương và quyền, lợi ích.\"",
+        "token_f1": 0.3612,
+        "rouge_1": 0.3577,
+        "context_precision": 0.803,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Về chế độ BHXH, BHTN đối với người lao động trong thời gian thử việc: Nếu người sử dụng lao động không tham gia BHTN cho người lao động trong thời gian thử việc thì hậu quả pháp lý là gì?",
+        "predicted_answer": "Trả lời: Nếu người sử dụng lao động không tham gia bảo hiểm thất nghiệp (BHTN) cho người lao động trong thời gian thử việc, người lao động sẽ không được hưởng quyền lợi BHTN khi đủ điều kiện. Tuy nhiên, người sử dụng lao động vẫn phải chịu trách nhiệm về việc không thực hiện nghĩa vụ tham gia bảo hiểm theo quy định.\n\nGiải thích chi tiết: Theo quy định, người sử dụng lao động có trách nhiệm tham gia bảo hiểm xã hội (BHXH) và bảo hiểm thất nghiệp cho người lao động, bao gồm cả trong thời gian thử việc. Nếu không thực hiện nghĩa vụ này, người sử dụng lao động có thể bị xử phạt hành chính và phải hoàn trả các khoản tiền bảo hiểm tương ứng cho người lao động.\n\nCăn cứ pháp lý: Điều 13 và Điều 37 Luật Bảo hiểm xã hội 2024.",
+        "token_f1": 0.3725,
+        "rouge_1": 0.3494,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Khi Chính phủ điều chỉnh mức lương tối thiểu vùng mới thì doanh nghiệp phải làm gì?",
+        "predicted_answer": "Doanh nghiệp phải điều chỉnh mức lương trả cho người lao động theo mức lương tối thiểu vùng mới được Chính phủ công bố. Cụ thể, mức lương theo công việc hoặc chức danh trong hợp đồng lao động không được thấp hơn mức lương tối thiểu của vùng tương ứng với nơi người lao động làm việc.\n\nCăn cứ pháp lý: Điều 91 Bộ luật Lao động 2019.",
+        "token_f1": 0.6222,
+        "rouge_1": 0.6306,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Doanh nghiệp dưới 10 lao động không có nội quy lao động thì khi người lao động vi phạm có xử lý kỷ luật được không?",
+        "predicted_answer": "Doanh nghiệp dưới 10 lao động không bắt buộc phải ban hành nội quy lao động bằng văn bản. Tuy nhiên, khi người lao động vi phạm, doanh nghiệp vẫn có thể xử lý kỷ luật nhưng phải dựa trên thỏa thuận về kỷ luật lao động và trách nhiệm vật chất trong hợp đồng lao động.\n\nCăn cứ pháp lý: Khoản 1 Điều 69 Nghị định 145/2020/NĐ-CP.",
+        "token_f1": 0.4804,
+        "rouge_1": 0.5342,
+        "context_precision": 0.1944,
+        "context_recall": 0.5,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "citation_f1": 0
+      },
+      {
+        "question": "Trình tự, thủ tục xử lý kỷ luật lao động đối với người lao động gồm những bước nào?",
+        "predicted_answer": "Trả lời: Trình tự, thủ tục xử lý kỷ luật lao động đối với người lao động gồm các bước sau: (1) Lập biên bản vi phạm và thông báo đến tổ chức đại diện người lao động, người đại diện theo pháp luật của người chưa đủ 15 tuổi; (2) Thông báo trước ít nhất 05 ngày làm việc về nội dung, thời gian, địa điểm họp, họ tên người bị xử lý và hành vi vi phạm; (3) Tiến hành họp xử lý kỷ luật; (4) Ban hành quyết định xử lý kỷ luật trong thời hiệu quy định.\n\nCăn cứ pháp lý: Điều 70 Nghị định 145/2020/NĐ-CP.",
+        "token_f1": 0.6276,
+        "rouge_1": 0.6468,
+        "context_precision": 0.6103,
+        "context_recall": 1.0,
+        "citation_precision": 0.2,
+        "citation_recall": 0.5,
+        "citation_f1": 0.2857
+      },
+      {
+        "question": "Người lao động nghỉ không phép 05 ngày liên tiếp, công ty gọi điện và nhắn tin nhưng người lao động không lên. Công ty gửi thông báo bản scan qua Zalo cho người lao động có được không?",
+        "predicted_answer": "Trả lời: Công ty có thể gửi thông báo bản scan qua Zalo cho người lao động, nhưng cần đảm bảo rằng thông báo này được thực hiện theo quy định về thông báo chấm dứt hợp đồng lao động.\n\nGiải thích chi tiết: Theo quy định, khi người lao động tự ý bỏ việc không có lý do chính đáng từ 05 ngày làm việc liên tục, người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động. Tuy nhiên, việc thông báo chấm dứt hợp đồng lao động cần phải được thực hiện một cách chính thức và rõ ràng. Gửi thông báo qua Zalo có thể được coi là một hình thức thông báo, nhưng công ty nên lưu ý rằng việc này cần phải được ghi nhận và có thể cần phải có các hình thức thông báo chính thức khác để đảm bảo tính hợp pháp.\n\nCăn cứ pháp lý: Điểm e Khoản 1 Điều 36 và Khoản 4 Điều 125 Bộ luật Lao động 2019.",
+        "token_f1": 0.4733,
+        "rouge_1": 0.5,
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Công ty đặt trụ sở tại tỉnh A đã đăng ký nội quy lao động. Khi mở thêm chi nhánh ở tỉnh B thì có phải làm hồ sơ đăng ký nội quy lao động gửi lên cơ quan có thẩm quyền ở tỉnh B không?",
+        "predicted_answer": "Có. Khi công ty mở thêm chi nhánh ở tỉnh B, công ty phải gửi nội quy lao động đã được đăng ký tại tỉnh A đến cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh B.\n\nGiải thích chi tiết: Theo quy định, nếu người sử dụng lao động có các chi nhánh, đơn vị, cơ sở sản xuất, kinh doanh đặt ở nhiều địa bàn khác nhau thì phải gửi nội quy lao động đã được đăng ký đến cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh nơi đặt chi nhánh, đơn vị, cơ sở sản xuất, kinh doanh.\n\nCăn cứ pháp lý: Khoản 4 Điều 119 Bộ luật Lao động 2019.",
+        "token_f1": 0.6766,
+        "rouge_1": 0.6625,
+        "context_precision": 0.6968,
+        "context_recall": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "citation_f1": 1.0
+      },
+      {
+        "question": "Người lao động mượn hồ sơ của người khác để giao kết hợp đồng lao động, nay muốn hưởng chế độ BHXH một lần nhưng bị trùng thời gian đóng. Pháp luật quy định xử lý như thế nào?",
+        "predicted_answer": "Theo quy định, người lao động phải trực tiếp giao kết hợp đồng lao động. Nếu người lao động mượn hồ sơ của người khác để giao kết hợp đồng lao động, thì hợp đồng này có thể bị coi là vô hiệu do vi phạm quy định về hình thức giao kết hợp đồng lao động.\n\nKhi hợp đồng lao động vô hiệu, người lao động sẽ không được hưởng các quyền lợi liên quan đến bảo hiểm xã hội, bao gồm cả chế độ BHXH một lần, nếu không đáp ứng đủ điều kiện theo quy định của pháp luật.\n\nCăn cứ pháp lý: Khoản 1 Điều 18 Bộ luật Lao động 2019 quy định về việc giao kết hợp đồng lao động và Khoản 3 Điều 11 Nghị định 145/2020/NĐ-CP quy định về xử lý hợp đồng lao động vô hiệu.",
+        "token_f1": 0.4769,
+        "rouge_1": 0.5069,
+        "context_precision": 0.1111,
+        "context_recall": 0.0,
+        "citation_precision": 0.5,
+        "citation_recall": 0.3333,
+        "citation_f1": 0.4
+      },
+      {
+        "question": "Công ty tính lương theo công thức: Lương thực nhận = (Lương cơ bản theo HĐLĐ / Số ngày công chuẩn trong tháng) × Số ngày công thực tế. Cách tính này có đúng quy định pháp luật không?",
+        "predicted_answer": "Cách tính lương mà công ty áp dụng là không đúng quy định pháp luật. \n\nTheo quy định, tiền lương ngày được xác định bằng tiền lương tháng chia cho số ngày làm việc bình thường trong tháng theo quy định của pháp luật mà doanh nghiệp lựa chọn. Cách tính của công ty không phù hợp với quy định này vì không nêu rõ số ngày làm việc bình thường mà công ty phải tuân thủ.\n\nCăn cứ pháp lý: Điểm a3 Khoản 1 Điều 54 Nghị định 145/2020/NĐ-CP.",
+        "token_f1": 0.4972,
+        "rouge_1": 0.5106,
+        "context_precision": 0.6389,
+        "context_recall": 0.0,
+        "citation_precision": 0.5,
+        "citation_recall": 1.0,
+        "citation_f1": 0.6667
+      }
+    ]
+  }
+}

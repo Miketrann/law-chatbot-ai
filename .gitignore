@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Virtual env
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables (secrets)
+.env
+.env.*
+
+# Large index files (can be rebuilt from source)
+data/index/chunks.json
+data/index/chunks_viewer.db
+data/index/embedding_checkpoint_chunks.json
+data/index/knowledge_graph.json
+
+# Raw source documents (already processed to data/processed/txt/)
+data/raw/NG-FW-BLLD/
+data/raw/outputs/
+data/raw/Sample*.docx
+
+# Old notebooks (only keep experiments_v2.ipynb)
+notebooks/experiments.ipynb
+notebooks/experiments_v2_executed.ipynb
+notebooks/rag_pipeline.ipynb
+notebooks/hybrid_rag_pipeline.ipynb
+
+# Reference materials & personal notes
+reference/
+topic.md
