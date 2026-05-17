@@ -1,233 +1,114 @@
-# Hệ thống Tra cứu Pháp luật Lao động Việt Nam
+# Vietnamese Labor Law — RAG Chatbot
 
-**RAG + Knowledge Graph** — Hệ thống hỏi đáp tự động về pháp luật lao động Việt Nam, sử dụng kiến trúc Retrieval-Augmented Generation kết hợp Knowledge Graph theo pattern [LightRAG](https://github.com/HKUDS/LightRAG).
+Hệ thống hỏi đáp tự động về pháp luật lao động Việt Nam sử dụng **Retrieval-Augmented Generation (RAG)**.
 
-## Tổng quan kiến trúc
+So sánh 3 phương pháp retrieval: **Dense**, **Hybrid (RRF)**, **Dense + Self-Reflection**.
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        DATA PIPELINE                            │
-│  .doc files ──► textutil ──► .txt ──► Legal Chunking (Điều X.)  │
-│  CSV (1000 Q&A) ──► parse ──► Q&A chunks                       │
-└──────────────────────────┬──────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                      INDEXING PIPELINE                           │
-│                                                                 │
-│  Chunks ──► text-embedding-004 ──► ChromaDB (chunk_vdb)          │
-│                                                                 │
-│  Chunks ──► Gemini 2.0 Flash ──► Entity/Relation Extraction     │
-│                  │                                               │
-│                  ├──► NetworkX Graph (.graphml)                  │
-│                  ├──► ChromaDB (entity_vdb)                      │
-│                  └──► ChromaDB (relation_vdb)                    │
-└──────────────────────────┬──────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    RETRIEVAL + GENERATION                        │
-│                                                                 │
-│  Query ──► Keyword Extraction (Gemini 2.0 Flash)                │
-│                │                                                │
-│                ├──► Local Search (entity VDB + graph neighbors)  │
-│                ├──► Global Search (relation VDB + endpoints)     │
-│                │                                                │
-│                └──► Hybrid Merge ──► Context Builder             │
-│                                          │                      │
-│                                          ▼                      │
-│                                  Gemini 2.0 Flash ──► Answer     │
-└─────────────────────────────────────────────────────────────────┘
-```
+## Kiến trúc
 
-## Nguồn dữ liệu
+| Bước | Mô tả |
+|------|-------|
+| **1. Data Pipeline** | 14 văn bản pháp luật (`.doc`) → `.txt` → Chunking 2 cấp (Điều / Khoản) + 1000 cặp Q&A từ CSV |
+| **2. Indexing** | 3091 chunks → Embedding (`text-embedding-3-small`) → ChromaDB + BM25 index |
+| **3. Retrieval** | Dense (cosine similarity), Hybrid (BM25 + Dense + RRF), hoặc Self-Reflection |
+| **4. Generation** | Context + Prompt → `GPT-4o-mini` → Câu trả lời có trích dẫn điều khoản |
 
-| Nguồn | Mô tả |
-|-------|-------|
-| 16 file `.doc` | Bộ luật Lao động 2019, Luật BHXH 2024, các Nghị định (145/2020, 135/2020, 12/2022, ...), Thông tư hướng dẫn |
-| `data_1000_final.csv` | 1000 cặp hỏi-đáp về luật lao động & BHXH (dùng làm knowledge base) |
-| `data_100_final.csv` | 100 câu hỏi kiểm tra (dùng để evaluation) |
+## Kết quả Evaluation
 
-## Cấu trúc thư mục
+Đánh giá trên 20 câu hỏi từ tài liệu pháp lý:
 
-```
-labor-law-rag/
-├── app/
-│   ├── config.py                    # Cấu hình (API keys, model, paths)
-│   ├── main.py                      # FastAPI backend
-│   ├── data_pipeline/
-│   │   ├── convert_doc.py           # Chuyển .doc → .txt (textutil/antiword)
-│   │   ├── chunker.py               # Chunking theo Điều khoản + token-size
-│   │   └── csv_parser.py            # Parse CSV 1000 Q&A
-│   ├── indexing/
-│   │   ├── embedder.py              # OpenAI Embedding API wrapper
-│   │   ├── entity_extractor.py      # Trích xuất entity/relation bằng LLM
-│   │   ├── kg_builder.py            # Xây dựng Knowledge Graph (NetworkX)
-│   │   └── vdb_manager.py           # Quản lý ChromaDB collections
-│   ├── retrieval/
-│   │   ├── keyword_extractor.py     # Trích từ khóa từ câu hỏi (LLM)
-│   │   ├── local_search.py          # Tìm kiếm cục bộ (entity → neighbors)
-│   │   ├── global_search.py         # Tìm kiếm toàn cục (relation → endpoints)
-│   │   ├── hybrid_merge.py          # Kết hợp kết quả local + global
-│   │   └── context_builder.py       # Xây dựng context cho LLM
-│   ├── generation/
-│   │   └── answer_generator.py      # Sinh câu trả lời bằng LLM
-│   └── evaluation/
-│       ├── metrics.py               # Citation P/R/F1, LLM-as-judge
-│       └── evaluate.py              # Chạy đánh giá trên 100 câu hỏi
-├── scripts/
-│   ├── run_indexing.py              # Pipeline indexing hoàn chỉnh
-│   ├── run_eval.py                  # So sánh Naive vs Hybrid
-│   ├── extract_keyphrases.py        # Trích xuất keyphrases
-│   └── extract_specs.py             # Trích xuất khái niệm & dạng luật
-├── ui/
-│   └── streamlit_app.py             # Giao diện chat Streamlit
-├── data/
-│   ├── raw/                         # Dữ liệu gốc (.doc, .csv)
-│   ├── processed/txt/               # File .txt đã chuyển đổi
-│   ├── index/                       # ChromaDB, graph.graphml, chunks.json
-│   └── outputs/                     # Keyphrases, legal specs
-├── results/                         # Kết quả evaluation
-├── .env                             # API keys
-├── requirements.txt
-├── Dockerfile
-└── docker-compose.yml
-```
+| Method | Token F1 | ROUGE-1 | Context Precision | Citation F1 |
+|--------|:--------:|:-------:|:-----------------:|:-----------:|
+| Dense RAG | 0.553 | 0.565 | 0.567 | 0.618 |
+| **Hybrid (RRF)** | **0.594** | **0.608** | **0.596** | **0.638** |
+| Dense + Self-Reflection | 0.546 | 0.560 | 0.570 | 0.598 |
 
-## Cài đặt & Chạy
+→ **Hybrid (RRF)** cho kết quả tốt nhất nhờ kết hợp keyword matching (BM25) và semantic search (Dense).
+
+## Công nghệ
+
+| Thành phần | Công nghệ |
+|-----------|-----------|
+| LLM | GPT-4o-mini (OpenAI) |
+| Embedding | text-embedding-3-small (OpenAI, 1536 dims) |
+| Vector DB | ChromaDB |
+| BM25 | rank_bm25 + Vietnamese tokenization |
+| Frontend | Streamlit |
+
+## Cài đặt
 
 ### Yêu cầu
 
 - Python 3.10+
-- Google AI Studio API Key (miễn phí tại https://aistudio.google.com/apikey)
+- OpenAI API Key
+- Git LFS (để clone vector database)
 
-### 1. Cài đặt dependencies
+### 1. Clone
 
 ```bash
-cd labor-law-rag
+brew install git-lfs   # macOS
+git lfs install
+git clone https://github.com/Miketrann/law-chatbot-ai.git
+cd law-chatbot-ai
+```
+
+### 2. Cài dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 2. Cấu hình
+### 3. Cấu hình API Key
 
-Tạo file `.env`:
-
-```env
-GEMINI_API_KEY=AIza...
-EMBEDDING_MODEL=text-embedding-004
-LLM_MODEL=gemini-2.0-flash
-EMBEDDING_DIM=768
-CHUNK_TOKEN_SIZE=1200
-CHUNK_OVERLAP=100
-```
-
-### 3. Chuẩn bị dữ liệu
-
-Đặt dữ liệu vào thư mục `data/raw/`:
+Tạo file `.env` ở thư mục gốc:
 
 ```
-data/raw/
-├── NG-FW-BLLD/          # 16 file .doc luật lao động
-├── data_1000_final.csv  # 1000 Q&A (knowledge base)
-└── data_100_final.csv   # 100 câu hỏi test
+OPENAI_API_KEY=sk-...
 ```
 
-### 4. Chạy Indexing Pipeline
+### 4. Chạy Demo
 
 ```bash
-python -m scripts.run_indexing
+streamlit run app/demo.py
 ```
 
-Pipeline sẽ thực hiện:
-1. Chuyển đổi `.doc` → `.txt`
-2. Chunking theo Điều khoản pháp luật
-3. Parse 1000 Q&A từ CSV
-4. Embedding tất cả chunks (Gemini text-embedding-004)
-5. Trích xuất entities/relations bằng LLM (Gemini 2.0 Flash)
-6. Xây dựng Knowledge Graph (NetworkX)
-7. Lưu vào ChromaDB (chunk, entity, relation VDBs)
+> Demo cho phép chọn method, điều chỉnh top_k, và so sánh kết quả giữa 3 phương pháp.
 
-### 5. Chạy Demo UI
+## Cấu trúc dự án
 
-**Cách 1 — Chạy trực tiếp:**
-
-```bash
-# Terminal 1: Backend
-uvicorn app.main:app --port 8000
-
-# Terminal 2: Frontend
-streamlit run ui/streamlit_app.py --server.port 8501
+```
+├── app/
+│   ├── config.py              # Cấu hình chung
+│   ├── demo.py                # Streamlit demo (3 methods)
+│   ├── ui.py                  # Chat UI đơn giản
+│   ├── data_pipeline/         # Chunking, convert doc, parse CSV
+│   ├── indexing/               # Embedding, ChromaDB
+│   ├── retrieval/              # BM25, Hybrid RRF, context builder
+│   ├── generation/             # Answer generation, self-reflection
+│   └── evaluation/             # Metrics (Token F1, ROUGE, Citation)
+├── data/
+│   ├── raw/                   # Dữ liệu gốc (CSV test sets)
+│   ├── processed/txt/         # 14 văn bản luật đã chuyển .txt
+│   └── index/                 # ChromaDB + chunks_2level.json
+├── notebooks/
+│   └── experiments_v2.ipynb   # Notebook thí nghiệm
+├── results/                   # Kết quả evaluation (JSON)
+├── requirements.txt
+└── .env                       # API key (tự tạo)
 ```
 
-**Cách 2 — Docker Compose:**
+## Dữ liệu
 
-```bash
-docker compose up --build
-```
+| File | Mô tả |
+|------|-------|
+| `data/processed/txt/` | 14 văn bản: Bộ luật Lao động 2019, Luật BHXH 2024, các Nghị định, Thông tư |
+| `data/raw/data_1000_final.csv` | 1000 cặp Q&A — embed vào vector DB làm knowledge base |
+| `data/raw/test_20_from_pdf.csv` | 20 câu hỏi test từ tài liệu pháp lý |
+| `data/raw/data_100_final.csv` | 100 câu hỏi test |
+| `data/index/chromadb/` | Vector database (pre-built, qua Git LFS) |
+| `data/index/chunks_2level.json` | 3091 chunks cho BM25 index |
 
-- Backend API: http://localhost:8000
-- UI: http://localhost:8501
-
-### 6. Chạy Evaluation
-
-```bash
-python -m scripts.run_eval
-```
-
-So sánh 2 chế độ retrieval trên 100 câu hỏi test:
-- **Naive**: Vector search trên chunk VDB
-- **Hybrid**: Vector search + Knowledge Graph traversal
-
-### 7. Trích xuất Keyphrases & Đặc tả (tùy chọn)
-
-```bash
-python -m scripts.extract_keyphrases
-python -m scripts.extract_specs
-```
-
-## Retrieval Modes
-
-| Mode | Phương pháp | Mô tả |
-|------|------------|-------|
-| **Naive** | Vector Search | Embed câu hỏi → tìm top-k chunks tương tự trong ChromaDB |
-| **Hybrid** | Vector + KG | Trích từ khóa → Local Search (entity neighbors) + Global Search (relation endpoints) → Merge → Context |
-
-## Evaluation Metrics
-
-| Metric | Mô tả |
-|--------|-------|
-| **Citation Precision** | Tỷ lệ trích dẫn pháp lý đúng trong câu trả lời |
-| **Citation Recall** | Tỷ lệ trích dẫn pháp lý trong đáp án chuẩn được tìm thấy |
-| **Citation F1** | Harmonic mean của Precision và Recall |
-| **Correctness (1-5)** | LLM-as-judge đánh giá chất lượng câu trả lời |
-| **Accuracy@4** | Tỷ lệ câu trả lời đạt ≥ 4/5 điểm |
-
-## Công nghệ sử dụng
-
-| Thành phần | Công nghệ |
-|-----------|-----------|
-| LLM | Gemini 2.0 Flash (Google AI Studio, miễn phí) |
-| Embedding | text-embedding-004 (Google AI Studio, 768 dims) |
-| Vector DB | ChromaDB |
-| Knowledge Graph | NetworkX (lưu file GraphML) |
-| Backend API | FastAPI |
-| Frontend | Streamlit |
-| Containerization | Docker & Docker Compose |
-
-## API Endpoints
-
-| Method | Endpoint | Mô tả |
-|--------|----------|-------|
-| `POST` | `/api/chat` | Hỏi đáp (body: `{"message": "...", "mode": "hybrid"}`) |
-| `GET` | `/api/health` | Kiểm tra trạng thái hệ thống |
-
-## Chi phí
-
-**Miễn phí hoàn toàn** khi sử dụng Google AI Studio free tier:
-- Gemini 2.0 Flash: 15 RPM, 1500 RPD
-- text-embedding-004: miễn phí
-
-> Lưu ý: Do giới hạn rate limit, quá trình indexing (~1400 chunks) sẽ mất khoảng 2-3 giờ.
+> **Lưu ý:** Repo đã bao gồm sẵn vector database và chunks. Clone về là chạy được ngay, không cần embedding lại.
 
 ## Tác giả
 
